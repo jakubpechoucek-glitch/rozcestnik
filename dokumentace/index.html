@@ -20,20 +20,20 @@
 
     /* barvy projektů – stejné jako dlaždice na Rozcestníku */
     --c-plan: #17325c; --c-diary: #f2b705; --c-home: #e07a2e; --c-byty: #c8902e;
-    --c-fin: #163d32;  --c-fx: #1fa36b;    --c-bond: #1f7a5c; --c-pod: #e0604f;
+    --c-fin: #163d32;  --c-akc: #10223a;  --c-fx: #1fa36b;    --c-bond: #1f7a5c; --c-pod: #e0604f;
     --c-uni: #7a2440;  --c-roz: #1c1c1e;   --c-math: #26245c; --c-plnv: #0e4a4c; --c-jid: #5a2a17; --c-zdr: #e5484d; --c-knihy: #b07d2b; --c-cesty: #0f6b78;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #121214; --text: #ececef; --muted: #9b9aa2; --line: #2b2b30; --tile: #1c1c20;
       --chip: #2a2a30; --link: #8ab4ff;
-      --c-plan: #5b8ff0; --c-fin: #4cc79a; --c-uni: #e07a9b; --c-roz: #ececef; --c-math: #9b98ff; --c-plnv: #4fd1c5; --c-jid: #f0a070; --c-knihy: #e0b05a; --c-cesty: #5fd0e0;
+      --c-plan: #5b8ff0; --c-fin: #4cc79a; --c-akc: #6fb2ff; --c-uni: #e07a9b; --c-roz: #ececef; --c-math: #9b98ff; --c-plnv: #4fd1c5; --c-jid: #f0a070; --c-knihy: #e0b05a; --c-cesty: #5fd0e0;
     }
   }
   :root[data-theme="dark"] {
     --bg: #121214; --text: #ececef; --muted: #9b9aa2; --line: #2b2b30; --tile: #1c1c20;
     --chip: #2a2a30; --link: #8ab4ff;
-    --c-plan: #5b8ff0; --c-fin: #4cc79a; --c-uni: #e07a9b; --c-roz: #ececef; --c-math: #9b98ff; --c-plnv: #4fd1c5; --c-jid: #f0a070; --c-knihy: #e0b05a; --c-cesty: #5fd0e0;
+    --c-plan: #5b8ff0; --c-fin: #4cc79a; --c-akc: #6fb2ff; --c-uni: #e07a9b; --c-roz: #ececef; --c-math: #9b98ff; --c-plnv: #4fd1c5; --c-jid: #f0a070; --c-knihy: #e0b05a; --c-cesty: #5fd0e0;
   }
 
   * { box-sizing: border-box; }
@@ -192,7 +192,7 @@
       <strong>Stavební kameny</strong><span class="sub">6 postupů, které se opakují</span></a></li>
     <li><a href="#projekty" style="--q:#2a78d6">
       <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
-      <strong>Projekty</strong><span class="sub">16 projektů do detailu</span></a></li>
+      <strong>Projekty</strong><span class="sub">17 projektů do detailu</span></a></li>
   </ul>
 
   <nav class="toc" aria-label="Projekty">
@@ -201,6 +201,7 @@
     <a href="#financovani" style="--c:var(--c-home)">Financování RD</a>
     <a href="#byty" style="--c:var(--c-byty)">Byty k pronájmu</a>
     <a href="#finance" style="--c:var(--c-fin)">Rodinné finance</a>
+    <a href="#akcie" style="--c:var(--c-akc)">Akcie a ETF</a>
     <a href="#kurzy" style="--c:var(--c-fx)">Směnné kurzy</a>
     <a href="#dluhopisy" style="--c:var(--c-bond)">Státní dluhopisy</a>
     <a href="#podcast" style="--c:var(--c-pod)">Morning Briefing</a>
@@ -248,12 +249,12 @@
     <div class="pattern">
       <h3>Statický web na GitHub Pages</h3>
       <p>Jen HTML, CSS a JavaScript bez serveru a bez buildu. Hosting je zdarma, nasazení = push do <code>main</code>. Nejjednodušší cesta, jak dostat nápad na web.</p>
-      <div class="used">Půdorysy, Stavební deník, Financování RD, Byty, Rodinné finance, Dluhopisy, Plánovač, Jídelníček, Čtenářský deník, Rozcestník</div>
+      <div class="used">Půdorysy, Stavební deník, Financování RD, Byty, Rodinné finance, Akcie a ETF, Dluhopisy, Plánovač, Jídelníček, Čtenářský deník, Rozcestník</div>
     </div>
     <div class="pattern">
       <h3>Supabase jako databáze a přihlášení</h3>
       <p>Postgres v cloudu s přihlášením. Data chrání pravidla přímo v databázi (Row Level Security), takže kód i repozitář můžou být veřejné a data stejně uvidí jen členové rodiny.</p>
-      <div class="used">Byty, Rodinné finance, Plánovač, Jídelníček, Čtenářský deník, Rozcestník</div>
+      <div class="used">Byty, Rodinné finance, Akcie a ETF, Plánovač, Jídelníček, Čtenářský deník, Rozcestník</div>
     </div>
     <div class="pattern">
       <h3>Node aplikace na Renderu</h3>
@@ -424,9 +425,9 @@
     <header>
       <h3>Rodinné finance</h3>
       <div class="links">
-        <a href="https://jakubpechoucek-glitch.github.io/finance/?demo">Ukázka s demo daty</a>
-        <a href="https://jakubpechoucek-glitch.github.io/finance/">Web (přihlášení)</a>
-        <a href="https://github.com/jakubpechoucek-glitch/finance">Kód</a>
+        <a href="https://jakubpechoucek-glitch.github.io/rodinne-finance/?demo">Ukázka s demo daty</a>
+        <a href="https://jakubpechoucek-glitch.github.io/rodinne-finance/">Web (přihlášení)</a>
+        <a href="https://github.com/jakubpechoucek-glitch/rodinne-finance">Kód</a>
       </div>
     </header>
     <p class="what">Webová náhrada Excelu „aktiva a pasiva“: majetek, měsíční uzávěrka stavů účtů a investic, plán cash flow.</p>
@@ -448,10 +449,47 @@
           <li>Kurzy se načtou z ČNB k poslednímu dni měsíce, záložně z ECB</li>
           <li>Souhrny se počítají z uložených stavů, nic se nekopíruje mezi sloupci</li>
           <li>V režimu <code>?demo</code> nahradí Supabase paměťový klient se stejným rozhraním, takže jde vyzkoušet i uzávěrka</li>
+          <li>Uzávěrka si sama předvyplní tržní hodnotu bytů z aplikace Byty a hodnotu akciových účtů z aplikace Akcie a ETF</li>
         </ul>
       </div>
     </div>
     <p class="tip"><strong>Tip:</strong> do políček jde psát výpočet jako v Excelu, třeba <code>7585+250537</code> nebo <code>20575*eur+80</code>. Opisování z výpisů je pak mnohem rychlejší.</p>
+  </article>
+
+  <article class="project" id="akcie" style="--c:var(--c-akc)">
+    <header>
+      <h3>Akcie a ETF</h3>
+      <div class="links">
+        <a href="https://jakubpechoucek-glitch.github.io/akcie/?demo">Ukázka s demo daty</a>
+        <a href="https://jakubpechoucek-glitch.github.io/akcie/">Web (přihlášení)</a>
+        <a href="https://github.com/jakubpechoucek-glitch/akcie">Kód</a>
+      </div>
+    </header>
+    <p class="what">Přehled akcií a ETF fondů u brokerů (XTB, Portu, Revolut): co držíme, jak se jim daří od nákupu a kolik má portfolio na konci měsíce pro uzávěrku Rodinných financí.</p>
+    <ul class="stack"><li>Vanilla JS</li><li>Apache ECharts</li><li>Supabase + RLS</li><li>Yahoo Finance</li><li>Kurzy ČNB</li><li>GitHub Pages</li></ul>
+    <div class="cols">
+      <div>
+        <h4>Co umí</h4>
+        <ul>
+          <li>Hodnota portfolia, nerealizovaný zisk rozdělený na vliv ceny a vliv kurzu koruny, roční výnos (XIRR), dividendy a realizovaný zisk</li>
+          <li>Grafy: vývoj hodnoty proti nákupní ceně se zoomem, rozložení podle měny, typu, zaměření a účtu, zisk podle pozic, dividendy po měsících</li>
+          <li>Pozice po účtech s rozbalením na jednotlivé nákupy včetně data, kdy splní 3letý časový test</li>
+          <li>Nákupy, prodeje, dividendy a poplatky ručně nebo hromadným vložením z Excelu</li>
+          <li>Hodnotu účtu ke konci měsíce převezme uzávěrka Rodinných financí</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Jak je to postavené</h4>
+        <ul>
+          <li>Soubory: <code>index.html</code> (vzhled), <code>js/app.js</code> (aplikace), <code>js/vypocty.js</code> (výpočty bez vazby na stránku, s testy v Node), <code>js/demo-data.js</code>, <code>supabase/schema.sql</code></li>
+          <li>Pět tabulek <code>akc_*</code> v rodinném Supabase projektu s Row Level Security jen pro členy rodiny, přihlášení společné s Rozcestníkem</li>
+          <li>Ceny z Yahoo Finance a kurzy ČNB stahuje databáze (rozšíření <code>http</code>), protože prohlížeč na ně kvůli CORS nesmí; aplikace je obnoví sama, když jsou starší než 6 hodin</li>
+          <li>Prodeje se párují s nákupy metodou FIFO, stejně jako v daňových výpisech brokerů; Rodinné finance načítají stejný <code>vypocty.js</code>, takže uzávěrka počítá totéž co aplikace</li>
+          <li>Statický web na GitHub Pages, grafy Apache ECharts uložené přímo v repu, režim <code>?demo</code> se smyšlenými daty</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tip"><strong>Tip:</strong> u investic v cizí měně se vyplatí oddělit vliv ceny a vliv kurzu. Akcie může vydělat 18 % v dolarech, ale v korunách jen 10 %, když mezitím posílí koruna.</p>
   </article>
 
   <article class="project" id="kurzy" style="--c:var(--c-fx)">

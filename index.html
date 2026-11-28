@@ -26,6 +26,7 @@
     --math-bg: #26245c;  --math-ink: #ecebff;  --math-gold: #f2b45a;  --math-ok: #7fd6a8;
     --byty-bg: #1f2a37;  --byty-ink: #eef2f7;  --byty-lit: #f4c069;
     --fin-bg: #163d32;   --fin-ink: #e6f4ee;   --fin-accent: #f2c45a;
+    --akc-bg: #10223a;   --akc-ink: #e4eefb;   --akc-accent: #5ee3a1;
     --plnv-bg: #0e4a4c;  --plnv-ink: #e3f6f4;  --plnv-sun: #ffb347;
     --travel-bg: #143746; --travel-ink: #e5f8f3; --travel-accent: #94e9dd;
     --jid-bg: #5a2a17;   --jid-ink: #fdeee3;   --jid-accent: #ffc56b;  --jid-leaf: #8fd694;
@@ -289,6 +290,11 @@
   .t-fin h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
   .t-fin .pill { color: var(--fin-accent); }
 
+  /* --- Akcie a ETF: noční burza, zelená svíčka --- */
+  .t-akc { background: var(--akc-bg); color: var(--akc-ink); }
+  .t-akc h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
+  .t-akc .pill { color: var(--akc-accent); }
+
   /* --- Zdraví: mátová, tep srdce --- */
   .t-zdr { background: var(--zdr-bg); color: var(--zdr-ink); }
   .t-zdr h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
@@ -402,6 +408,11 @@
       <a class="tile t-fin" data-chraneno href="https://jakubpechoucek-glitch.github.io/rodinne-finance/">
         <span class="ico" aria-hidden="true">💰</span>
         <span class="txt"><h3>Rodinné finance <span class="pill">WEB</span></h3><p>Majetek, stavy účtů a cash flow. Měsíční uzávěrka, export do Excelu.</p></span>
+      </a>
+
+      <a class="tile t-akc" data-chraneno href="https://jakubpechoucek-glitch.github.io/akcie/">
+        <span class="ico" aria-hidden="true">📊</span>
+        <span class="txt"><h3>Akcie a ETF <span class="pill">WEB</span></h3><p>Portfolio u XTB, Portu a Revolutu. Výnos, dividendy, uzávěrka.</p></span>
       </a>
 
       <a class="tile t-fx" href="https://smenne-kurzy.onrender.com">

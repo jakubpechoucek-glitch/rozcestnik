@@ -10,6 +10,9 @@ Zjistit, které projekty rodina skutečně používá, kdo co otevírá a jak to
 Jeden řádek při:
 1. **Kliknutí na dlaždici** v Rozcestníku (`zdroj = dlazdice`).
 2. **Vstupu do chráněné aplikace** po úspěšném přihlášení (`zdroj = aplikace`). Zapisuje to společný `auth.js`, takže stačí jedna úprava pro všechny aplikace včetně přímých vstupů ze záložky nebo z plochy telefonu.
+3. **Návratu do už otevřené aplikace** (`zdroj = navrat`): přepnutí panelu nebo appka vrácená z pozadí na mobilu. Zapisuje `auth.js` nejvýš jednou za den za aplikaci (den si pamatuje v `localStorage` pod `pristup-den:<projekt>`); v den, kdy se aplikace načetla, se návrat nezapisuje.
+
+Weby, které nepoužívají `RodinaAuth.vyzadujPrihlaseni()` (veřejné stránky, weby na Renderu), zapisují jen klik na dlaždici. Admin je označuje štítkem „jen dlaždice“.
 
 Nezaznamenává se: čas strávený v aplikaci, IP adresa, obsah stránek, nic z `?demo` a nic z aplikací bez přihlášení.
 
@@ -22,7 +25,7 @@ Tabulka `pristupy`:
 | `cas` | timestamptz, výchozí `now()` | |
 | `email` | text | doplní databáze z přihlášení, klient ho poslat nemůže |
 | `projekt` | text | krátký název z adresy (např. `rodinne-cesty`); název dlaždice se mapuje na stránce správce |
-| `zdroj` | text | `dlazdice` nebo `aplikace` |
+| `zdroj` | text | `dlazdice`, `aplikace` nebo `navrat` |
 | `zarizeni` | text | `mobil` / `pocitac` / `neznamo` (hrubě podle šířky obrazovky) |
 
 Tabulka `clenove` dostane sloupec `spravce boolean not null default false`. Nastaví se jen u jednoho člena přímo v databázi (e-mail se nedostane do repozitáře).
@@ -35,7 +38,7 @@ Tabulka `clenove` dostane sloupec `spravce boolean not null default false`. Nast
 ## Stránka pro správce (`/admin/`)
 Mobile first, bez knihoven (jednoduché SVG/CSS grafy):
 - Ukazatele: vstupy za 7 a 30 dní, počet aktivních osob, nejoblíbenější projekt.
-- Pořadí projektů (sloupce), projekt × kdo (tabulka s barevnou intenzitou: projekty v řádcích, osoby ve sloupcích, aby s novými dlaždicemi rostla dolů), vývoj po dnech a týdnech.
+- Pořadí projektů (sloupce), projekt × kdo (tabulka s barevnou intenzitou, přepínač počet otevření / počet dní s aspoň jedním otevřením: projekty v řádcích, osoby ve sloupcích, aby s novými dlaždicemi rostla dolů), vývoj po dnech a týdnech.
 - Seznam posledních záznamů s filtry (osoba, projekt, období), přepínač osob.
 - Barevné stavy: kdo se dlouho neukázal, projekt bez návštěv za 90 dní.
 - Sdílitelný odkaz `#admin/...`, režim `?demo` se smyšlenými daty a jmény.

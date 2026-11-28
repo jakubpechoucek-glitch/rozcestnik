@@ -94,7 +94,8 @@
     try { return window.matchMedia("(max-width: 820px)").matches ? "mobil" : "pocitac"; } catch (e) { return "neznamo"; }
   }
 
-  // zdroj: "dlazdice" (kliknutí na Rozcestníku) nebo "aplikace" (vstup do chráněné aplikace).
+  // zdroj: "dlazdice" (kliknutí na Rozcestníku), "aplikace" (vstup do chráněné aplikace)
+  // nebo "navrat" (návrat do už otevřené aplikace v jiný den).
   function zapisPristup(projekt, zdroj, token) {
     try {
       const jwt = token || tokenCache;
@@ -183,8 +184,32 @@
       return null;
     }
     document.documentElement.classList.remove("auth-ceka");
-    zapisPristup(projektZUrl(location.href), "aplikace", s.session && s.session.access_token);
+    const projekt = projektZUrl(location.href);
+    zapisPristup(projekt, "aplikace", s.session && s.session.access_token);
+    oznacDen(projekt);
+    hlidejNavrat(projekt);
     return s;
+  }
+
+  // ---- Návrat do už otevřené aplikace (přepnutí panelu, appka z pozadí na mobilu) ----
+  // Zapíše se nejvýš jednou za den za aplikaci; den, kdy se aplikace načetla, se už nezapisuje.
+  const dnes = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+  function oznacDen(projekt) { try { localStorage.setItem("pristup-den:" + projekt, dnes()); } catch (e) {} }
+  function uzDnes(projekt) { try { return localStorage.getItem("pristup-den:" + projekt) === dnes(); } catch (e) { return false; } }
+  let hlidaNavrat = false;
+  function hlidejNavrat(projekt) {
+    if (hlidaNavrat || !client) return;
+    hlidaNavrat = true;
+    document.addEventListener("visibilitychange", async () => {
+      if (document.visibilityState !== "visible" || uzDnes(projekt)) return;
+      try {
+        const { data } = await client.auth.getSession();                  // obnoví prošlý token
+        const token = data.session && data.session.access_token;
+        if (!token) return;
+        oznacDen(projekt);
+        zapisPristup(projekt, "navrat", token);
+      } catch (e) { console.warn("Záznam návratu selhal:", e); }
+    });
   }
 
   window.RodinaAuth = {

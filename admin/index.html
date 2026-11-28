@@ -27,7 +27,7 @@
   nav.tabs { display: flex; gap: 8px; margin: 0 0 12px; flex-wrap: wrap; }
   nav.tabs button { font: inherit; font-weight: 600; background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer; }
   nav.tabs button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
-  @media (prefers-color-scheme: dark) { nav.tabs button[aria-pressed="true"] { color: #08201f; } }
+  @media (prefers-color-scheme: dark) { nav.tabs button[aria-pressed="true"], .seg button[aria-pressed="true"] { color: #08201f; } }
   .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 14px; align-items: end; }
   .filters label { display: grid; gap: 4px; font-size: .78rem; color: var(--muted); }
   select { font: inherit; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--text); width: 100%; }
@@ -56,6 +56,12 @@
   table.matice td:first-child { white-space: normal; min-width: 96px; }
   table.matice td.cell { min-width: 34px; }
   table.matice th.num { text-align: center; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .seg button { font: inherit; font-size: .8rem; font-weight: 600; background: var(--panel); color: var(--text); border: 0; padding: 5px 12px; cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+  .tag { font-size: .68rem; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0 6px; white-space: nowrap; }
+  .since { color: var(--muted); font-size: .8rem; margin: -6px 0 14px; }
   .status { border-radius: 999px; padding: 2px 10px; font-size: .75rem; font-weight: 700; }
   .status.ok { background: var(--ok-bg); color: var(--ok); }
   .status.warn { background: var(--warn-bg); color: var(--warn); }
@@ -91,12 +97,12 @@
     "bytykpronajmu": "Byty k pronájmu", "rodinne-finance": "Rodinné finance", "akcie": "Akcie a ETF", "smenne-kurzy": "Směnné kurzy",
     "statni-dluhopisy": "Státní dluhopisy", "news-podcast": "Morning Briefing", "planovac": "Plánovač",
     "rodinne-cesty": "Rodinné cesty", "jidelnicek": "Jídelníček", "ctenarsky-denik": "Čtenářský deník",
-    "health-dashboard-5621": "Zdravotní přehled", "lukas-university": "Lukas University", "mathpractise": "Math Practice",
+    "health-dashboard-5621": "Zdravotní přehled", "akcie": "Akcie a ETF", "lukas-university": "Lukas University", "mathpractise": "Math Practice",
   };
   const nazev = (slug) => PROJEKTY[slug] || slug;
   const DAY = 86400000;
 
-  const S = { rows: [], lide: new Map(), moje: "", f: { dny: 30, osoba: "", projekt: "", skryt: false }, tab: "prehled" };
+  const S = { rows: [], lide: new Map(), moje: "", f: { dny: 30, osoba: "", projekt: "", skryt: false }, mira: "otevreni", tab: "prehled" };
 
   function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
   const krestni = (jmeno) => String(jmeno || "").split(" ")[0] || "?";
@@ -129,10 +135,12 @@
           const cas = new Date(ted - d * DAY - Math.floor(rnd() * 12 * 3600000));
           const mobil = rnd() < 0.6 ? "mobil" : "pocitac";
           if (rnd() < 0.8) rows.push({ cas: new Date(cas.getTime() - 20000), email, projekt: slug, zdroj: "dlazdice", zarizeni: mobil });
-          rows.push({ cas, email, projekt: slug, zdroj: "aplikace", zarizeni: mobil });
+          rows.push({ cas, email, projekt: slug, zdroj: rnd() < 0.25 ? "navrat" : "aplikace", zarizeni: mobil });
         }
       });
     }
+    // Projekty, které zapisují jen klik na dlaždici (stejně jako v ostrém provozu některé weby).
+    rows.forEach((r) => { if (r.projekt === "lukas-university" && r.zdroj !== "dlazdice") r.zdroj = "dlazdice"; });
     return { rows, lide: new Map(lide), moje: "alex@example.test" };
   }
   async function nactiLive() {
@@ -234,12 +242,29 @@
     popis(0, fmtDatum(new Date(konec.getTime() - (n - 1) * krok * DAY)), "start"); popis(W, "dnes", "end");
     card.append(svg); return card;
   }
-  function matice(op) {
-    const card = el("div", "card"); card.append(el("h2", null, "Kdo co otevřel")); card.append(el("p", "note", "Počet otevření v období; tmavší políčko = víc. Nahoře nejpoužívanější projekty."));
-    const m = new Map(); op.forEach((r) => { const k = r.email + "|" + r.projekt; m.set(k, (m.get(k) || 0) + 1); });
-    const projekty = [...new Set(op.map((r) => r.projekt))].sort((a, b) => nazev(a).localeCompare(nazev(b), "cs"));
+  // Den v místním čase (pro počítání dní s aspoň jedním otevřením).
+  const denKlic = (d) => d.getFullYear() + "-" + d.getMonth() + "-" + d.getDate();
+  // Projekty, u kterých se nikdy nezapsal vstup do aplikace – počítá se u nich jen klik na dlaždici.
+  const jenDlazdice = () => { const s = new Set(), app = new Set(); S.rows.forEach((r) => { s.add(r.projekt); if (r.zdroj !== "dlazdice") app.add(r.projekt); }); return new Set([...s].filter((p) => !app.has(p))); };
+  function matice(op, radky) {
+    const dny = S.f.mira === "dny";
+    const card = el("div", "card"), hlava = el("div", "card-head"); hlava.append(el("h2", null, "Kdo co otevřel"));
+    const prep = el("div", "seg"); prep.setAttribute("role", "group"); prep.setAttribute("aria-label", "Co počítat");
+    [["otevreni", "Otevření"], ["dny", "Dny"]].forEach(([k, t]) => {
+      const b = el("button", null, t); b.type = "button"; b.setAttribute("aria-pressed", String(S.f.mira === k));
+      b.addEventListener("click", () => { S.f.mira = k; render(); }); prep.append(b);
+    });
+    hlava.append(prep); card.append(hlava);
+    card.append(el("p", "note", (dny ? "Počet různých dní, kdy člověk projekt aspoň jednou otevřel." : "Počet otevření v období.") + " Tmavší políčko = víc. Nahoře nejpoužívanější projekty."));
+    const m = new Map();
+    if (dny) {
+      const dnySet = new Map();
+      radky.forEach((r) => { const k = r.email + "|" + r.projekt; (dnySet.get(k) || dnySet.set(k, new Set()).get(k)).add(denKlic(r.cas)); });
+      dnySet.forEach((set, k) => m.set(k, set.size));
+    } else op.forEach((r) => { const k = r.email + "|" + r.projekt; m.set(k, (m.get(k) || 0) + 1); });
+    const projekty = [...new Set(op.map((r) => r.projekt))];
     if (!projekty.length) { card.append(el("p", "empty", "V tomto období nic.")); return card; }
-    const max = Math.max(1, ...m.values());
+    const max = Math.max(1, ...m.values()), jen = jenDlazdice();
     // Řádky = projekty, sloupce = osoby: s přibývajícími dlaždicemi tabulka roste dolů, ne doprava.
     const osoby = [...S.lide.keys()].filter((e) => !S.f.osoba || e === S.f.osoba);
     const celkem = (p) => osoby.reduce((a, e) => a + (m.get(e + "|" + p) || 0), 0);
@@ -249,7 +274,9 @@
     const th = document.createElement("thead"); th.append(hr); t.append(th);
     const tb = document.createElement("tbody");
     projekty.forEach((p) => {
-      const tr = document.createElement("tr"); tr.append(el("td", null, nazev(p)));
+      const tr = document.createElement("tr"), jm = el("td", null, nazev(p));
+      if (jen.has(p)) { const z = el("span", "tag", "jen dlaždice"); z.title = "Zapisuje se jen kliknutí na dlaždici v Rozcestníku, ne přímý vstup ze záložky nebo z plochy."; jm.append(" ", z); }
+      tr.append(jm);
       osoby.forEach((e) => {
         const v = m.get(e + "|" + p) || 0, td = el("td", "cell", v ? String(v) : "·");
         if (v) { td.style.background = `color-mix(in srgb, var(--accent) ${Math.round(15 + 70 * v / max)}%, transparent)`; td.style.fontWeight = "700"; }
@@ -258,7 +285,10 @@
       const sum = el("td", "num", String(celkem(p))); sum.style.fontWeight = "700"; tr.append(sum);
       tb.append(tr);
     });
-    t.append(tb); wrap.append(t); card.append(wrap); return card;
+    t.append(tb); wrap.append(t); card.append(wrap);
+    if (jen.size) card.append(el("p", "note", "„jen dlaždice“ = u projektu se počítá jen kliknutí v Rozcestníku, přímé vstupy ze záložky nebo z plochy se nezapisují."));
+    if (dny && op.length) card.append(el("p", "note", "Celkem u projektu = součet dní za všechny osoby."));
+    return card;
   }
   function lide() {
     const card = el("div", "card"); card.append(el("h2", null, "Osoby")); card.append(el("p", "note", "Zelená: aktivní do 14 dní, žlutá: do 30 dní, červená: déle nebo nikdy (za poslední rok)."));
@@ -291,7 +321,7 @@
     radky.slice().sort((a, b) => b.cas - a.cas).slice(0, 200).forEach((r) => {
       const tr = document.createElement("tr");
       tr.append(el("td", null, fmtCas(r.cas)), el("td", null, osoba(r.email)), el("td", null, nazev(r.projekt)),
-        el("td", null, r.zdroj === "dlazdice" ? "klik na dlaždici" : "vstup do aplikace"), el("td", null, r.zarizeni === "mobil" ? "mobil" : r.zarizeni === "pocitac" ? "počítač" : "?"));
+        el("td", null, r.zdroj === "dlazdice" ? "klik na dlaždici" : r.zdroj === "navrat" ? "návrat do otevřené aplikace" : "vstup do aplikace"), el("td", null, r.zarizeni === "mobil" ? "mobil" : r.zarizeni === "pocitac" ? "počítač" : "?"));
       tb.append(tr);
     });
     t.append(tb); wrap.append(t); card.append(wrap); return card;
@@ -305,7 +335,10 @@
     });
     app.append(tabs, filtry());
     const radky = filtrovane(), op = otevreni(radky);
-    if (S.tab === "prehled") app.append(kpis(op), projekty(op), podleDni(op), matice(op));
+    if (S.tab === "prehled") {
+      const prvni = S.rows.reduce((m, r) => (r.cas < m ? r.cas : m), new Date());
+      app.append(kpis(op), el("p", "since", S.rows.length ? "Přístupy se zaznamenávají od " + fmtDatum(prvni) + "; starší návštěvy v přehledu nejsou." : ""), projekty(op), podleDni(op), matice(op, radky));
+    }
     else if (S.tab === "osoby") app.append(lide());
     else app.append(zaznamy(radky));
   }

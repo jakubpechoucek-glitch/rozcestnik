@@ -52,6 +52,10 @@
   th { color: var(--muted); font-weight: 600; font-size: .78rem; }
   td.num, th.num { text-align: right; }
   td.cell { text-align: center; min-width: 38px; }
+  table.matice th, table.matice td { padding: 7px 6px; }
+  table.matice td:first-child { white-space: normal; min-width: 96px; }
+  table.matice td.cell { min-width: 34px; }
+  table.matice th.num { text-align: center; }
   .status { border-radius: 999px; padding: 2px 10px; font-size: .75rem; font-weight: 700; }
   .status.ok { background: var(--ok-bg); color: var(--ok); }
   .status.warn { background: var(--warn-bg); color: var(--warn); }
@@ -231,22 +235,28 @@
     card.append(svg); return card;
   }
   function matice(op) {
-    const card = el("div", "card"); card.append(el("h2", null, "Kdo co otevřel")); card.append(el("p", "note", "Počet otevření v období; tmavší políčko = víc."));
+    const card = el("div", "card"); card.append(el("h2", null, "Kdo co otevřel")); card.append(el("p", "note", "Počet otevření v období; tmavší políčko = víc. Nahoře nejpoužívanější projekty."));
     const m = new Map(); op.forEach((r) => { const k = r.email + "|" + r.projekt; m.set(k, (m.get(k) || 0) + 1); });
     const projekty = [...new Set(op.map((r) => r.projekt))].sort((a, b) => nazev(a).localeCompare(nazev(b), "cs"));
     if (!projekty.length) { card.append(el("p", "empty", "V tomto období nic.")); return card; }
     const max = Math.max(1, ...m.values());
-    const wrap = el("div", "scroll"), t = document.createElement("table"), hr = document.createElement("tr");
-    hr.append(el("th", null, "Osoba")); projekty.forEach((p) => hr.append(el("th", "num", nazev(p)))); const th = document.createElement("thead"); th.append(hr); t.append(th);
+    // Řádky = projekty, sloupce = osoby: s přibývajícími dlaždicemi tabulka roste dolů, ne doprava.
+    const osoby = [...S.lide.keys()].filter((e) => !S.f.osoba || e === S.f.osoba);
+    const celkem = (p) => osoby.reduce((a, e) => a + (m.get(e + "|" + p) || 0), 0);
+    projekty.sort((a, b) => celkem(b) - celkem(a) || nazev(a).localeCompare(nazev(b), "cs"));
+    const wrap = el("div", "scroll"), t = el("table", "matice"), hr = document.createElement("tr");
+    hr.append(el("th", null, "Projekt")); osoby.forEach((e) => hr.append(el("th", "num", osoba(e)))); hr.append(el("th", "num", "Celkem"));
+    const th = document.createElement("thead"); th.append(hr); t.append(th);
     const tb = document.createElement("tbody");
-    [...S.lide.keys()].forEach((e) => {
-      if (S.f.osoba && e !== S.f.osoba) return;
-      const tr = document.createElement("tr"); tr.append(el("td", null, osoba(e)));
-      projekty.forEach((p) => {
+    projekty.forEach((p) => {
+      const tr = document.createElement("tr"); tr.append(el("td", null, nazev(p)));
+      osoby.forEach((e) => {
         const v = m.get(e + "|" + p) || 0, td = el("td", "cell", v ? String(v) : "·");
         if (v) { td.style.background = `color-mix(in srgb, var(--accent) ${Math.round(15 + 70 * v / max)}%, transparent)`; td.style.fontWeight = "700"; }
         tr.append(td);
-      }); tb.append(tr);
+      });
+      const sum = el("td", "num", String(celkem(p))); sum.style.fontWeight = "700"; tr.append(sum);
+      tb.append(tr);
     });
     t.append(tb); wrap.append(t); card.append(wrap); return card;
   }

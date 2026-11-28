@@ -35,7 +35,7 @@ Tabulka `clenove` dostane sloupec `spravce boolean not null default false`. Nast
 ## Stránka pro správce (`/admin/`)
 Mobile first, bez knihoven (jednoduché SVG/CSS grafy):
 - Ukazatele: vstupy za 7 a 30 dní, počet aktivních osob, nejoblíbenější projekt.
-- Pořadí projektů (sloupce), kdo × projekt (tabulka s barevnou intenzitou), vývoj po dnech a týdnech.
+- Pořadí projektů (sloupce), projekt × kdo (tabulka s barevnou intenzitou: projekty v řádcích, osoby ve sloupcích, aby s novými dlaždicemi rostla dolů), vývoj po dnech a týdnech.
 - Seznam posledních záznamů s filtry (osoba, projekt, období), přepínač osob.
 - Barevné stavy: kdo se dlouho neukázal, projekt bez návštěv za 90 dní.
 - Sdílitelný odkaz `#admin/...`, režim `?demo` se smyšlenými daty a jmény.

@@ -711,16 +711,19 @@
         <a href="https://github.com/jakubpechoucek-glitch/ctenarsky-denik">Kód</a>
       </div>
     </header>
-    <p class="what">Evidence čtení: u každé knihy kdy jsem ji začal a dočetl, rychlost čtení podle počtu stran a přehledy po měsících a letech.</p>
+    <p class="what">Evidence čtení: u každé knihy kdy jsem ji začal a dočetl, rychlost čtení podle počtu stran a přehledy po měsících a letech. Knihy jsou vidět jako obálky na polici.</p>
     <ul class="stack"><li>HTML/CSS</li><li>Vanilla JS</li><li>Supabase</li><li>Google Books / Open Library</li><li>GitHub Pages</li></ul>
     <div class="cols">
       <div>
         <h4>Co umí</h4>
         <ul>
           <li>Přidání knihy podle ISBN (ručně nebo naskenováním čárového kódu mobilem), údaje se dohledají samy a před uložením jdou opravit</li>
-          <li>Stavy rozečtená / dočtená / nedočtená a tlačítko „Dočteno dnes“</li>
-          <li>Statistiky za vybraný rok: počet knih a stran, stran za den, dní na knihu, nejrychlejší a nejpomalejší kniha, trend oproti předchozímu roku</li>
-          <li>Graf stran po měsících a souhrn po letech</li>
+          <li>Právě čtu hned nahoře: velká obálka, kolikátý den knihu čtu, odhad dočtení podle letošního tempa a tlačítko „Dočteno dnes“</li>
+          <li>Statistiky za vybraný rok: počet knih a stran, stran za den, dní na knihu, nejrychlejší a nejpomalejší kniha, trend oproti předchozímu roku (rozběhnutý rok se srovnává ke stejnému dni)</li>
+          <li>Graf stran po měsících, kde každý dílek sloupce je jedna kniha</li>
+          <li>Moje knihy jako police s obálkami po letech, nebo jako seznam; hledání, filtr podle stavu, starší roky sbalené do hřbetů knih</li>
+          <li>Kniha bez obálky dostane kreslenou s názvem</li>
+          <li>Detail, přidání a úprava knihy v okně, které na mobilu zavře i tlačítko Zpět</li>
           <li>Jazyk knihy: u anglických originálů se zobrazí vlajka UK, jazyk se při dohledání ISBN nastaví sám</li>
           <li>Ručně doplněné knihy s odhadnutými daty se označí příznakem „odhad“</li>
         </ul>
@@ -728,9 +731,10 @@
       <div>
         <h4>Jak je to postavené</h4>
         <ul>
-          <li>Čtyři soubory: <code>index.html</code>, <code>app.js</code>, <code>stats.js</code>, <code>styles.css</code>; výpočty statistik jsou odděleně ve <code>stats.js</code> a mají vlastní testy</li>
+          <li>Šest souborů: <code>index.html</code>, <code>styles.css</code>, <code>app.js</code>, <code>stats.js</code>, <code>obalky.js</code>, <code>demo.js</code>; výpočty statistik jsou odděleně ve <code>stats.js</code> a mají vlastní testy</li>
+          <li>Kreslené obálky vznikají v <code>obalky.js</code> přímo v prohlížeči: barvy a kresba se odvodí z názvu a autora, takže stejná kniha vypadá pokaždé stejně a nic se neukládá</li>
           <li>Jedna tabulka <code>cteni</code> v rodinném Supabase projektu, Row Level Security: každý vidí jen své záznamy, přihlášení společné s Rozcestníkem</li>
-          <li>ISBN se dohledává v Google Books (s API klíčem omezeným na adresu webu) a jako záloha v Open Library</li>
+          <li>ISBN se dohledává v Google Books (s API klíčem omezeným na adresu webu) a jako záloha v Open Library; v databázi je jen odkaz na obálku, obrázek se načítá od zdroje</li>
           <li>Historie se jednorázově naimportovala z Databáze knih, importní soubor je jen lokálně a v <code>.gitignore</code></li>
         </ul>
       </div>

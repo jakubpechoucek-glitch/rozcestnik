@@ -21,19 +21,19 @@
     /* barvy projektů – stejné jako dlaždice na Rozcestníku */
     --c-plan: #17325c; --c-diary: #f2b705; --c-home: #e07a2e; --c-byty: #c8902e;
     --c-fin: #163d32;  --c-akc: #10223a;  --c-fx: #1fa36b;    --c-bond: #1f7a5c; --c-pod: #e0604f;
-    --c-uni: #7a2440;  --c-roz: #1c1c1e;   --c-math: #26245c; --c-plnv: #0e4a4c; --c-jid: #5a2a17; --c-zdr: #e5484d; --c-knihy: #b07d2b; --c-cesty: #0f6b78; --c-auto: #4a6678;
+    --c-uni: #7a2440;  --c-roz: #1c1c1e;   --c-math: #26245c; --c-plnv: #0e4a4c; --c-jid: #5a2a17; --c-zdr: #e5484d; --c-knihy: #b07d2b; --c-cesty: #0f6b78; --c-auto: #4a6678; --c-dok: #1f2f5c;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #121214; --text: #ececef; --muted: #9b9aa2; --line: #2b2b30; --tile: #1c1c20;
       --chip: #2a2a30; --link: #8ab4ff;
-      --c-plan: #5b8ff0; --c-fin: #4cc79a; --c-akc: #6fb2ff; --c-uni: #e07a9b; --c-roz: #ececef; --c-math: #9b98ff; --c-plnv: #4fd1c5; --c-jid: #f0a070; --c-knihy: #e0b05a; --c-cesty: #5fd0e0; --c-auto: #a9c0cd;
+      --c-plan: #5b8ff0; --c-fin: #4cc79a; --c-akc: #6fb2ff; --c-uni: #e07a9b; --c-roz: #ececef; --c-math: #9b98ff; --c-plnv: #4fd1c5; --c-jid: #f0a070; --c-knihy: #e0b05a; --c-cesty: #5fd0e0; --c-auto: #a9c0cd; --c-dok: #93b4ff;
     }
   }
   :root[data-theme="dark"] {
     --bg: #121214; --text: #ececef; --muted: #9b9aa2; --line: #2b2b30; --tile: #1c1c20;
     --chip: #2a2a30; --link: #8ab4ff;
-    --c-plan: #5b8ff0; --c-fin: #4cc79a; --c-akc: #6fb2ff; --c-uni: #e07a9b; --c-roz: #ececef; --c-math: #9b98ff; --c-plnv: #4fd1c5; --c-jid: #f0a070; --c-knihy: #e0b05a; --c-cesty: #5fd0e0; --c-auto: #a9c0cd;
+    --c-plan: #5b8ff0; --c-fin: #4cc79a; --c-akc: #6fb2ff; --c-uni: #e07a9b; --c-roz: #ececef; --c-math: #9b98ff; --c-plnv: #4fd1c5; --c-jid: #f0a070; --c-knihy: #e0b05a; --c-cesty: #5fd0e0; --c-auto: #a9c0cd; --c-dok: #93b4ff;
   }
 
   * { box-sizing: border-box; }
@@ -192,7 +192,7 @@
       <strong>Stavební kameny</strong><span class="sub">6 postupů, které se opakují</span></a></li>
     <li><a href="#projekty" style="--q:#2a78d6">
       <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
-      <strong>Projekty</strong><span class="sub">18 projektů do detailu</span></a></li>
+      <strong>Projekty</strong><span class="sub">19 projektů do detailu</span></a></li>
   </ul>
 
   <nav class="toc" aria-label="Projekty">
@@ -209,6 +209,7 @@
     <a href="#cesty" style="--c:var(--c-cesty)">Rodinné cesty</a>
     <a href="#jidelnicek" style="--c:var(--c-jid)">Jídelníček</a>
     <a href="#carlog" style="--c:var(--c-auto)">Car-log</a>
+    <a href="#doklady" style="--c:var(--c-dok)">Osobní doklady</a>
     <a href="#knihy" style="--c:var(--c-knihy)">Čtenářský deník</a>
     <a href="#lukas" style="--c:var(--c-uni)">Lukas University</a>
     <a href="#math" style="--c:var(--c-math)">Math Practice</a>
@@ -250,12 +251,12 @@
     <div class="pattern">
       <h3>Statický web na GitHub Pages</h3>
       <p>Jen HTML, CSS a JavaScript bez serveru a bez buildu. Hosting je zdarma, nasazení = push do <code>main</code>. Nejjednodušší cesta, jak dostat nápad na web.</p>
-      <div class="used">Půdorysy, Stavební deník, Financování RD, Byty, Rodinné finance, Akcie a ETF, Dluhopisy, Plánovač, Jídelníček, Car-log, Čtenářský deník, Rozcestník</div>
+      <div class="used">Půdorysy, Stavební deník, Financování RD, Byty, Rodinné finance, Akcie a ETF, Dluhopisy, Plánovač, Jídelníček, Car-log, Osobní doklady, Čtenářský deník, Rozcestník</div>
     </div>
     <div class="pattern">
       <h3>Supabase jako databáze a přihlášení</h3>
       <p>Postgres v cloudu s přihlášením. Data chrání pravidla přímo v databázi (Row Level Security), takže kód i repozitář můžou být veřejné a data stejně uvidí jen členové rodiny.</p>
-      <div class="used">Byty, Rodinné finance, Akcie a ETF, Plánovač, Jídelníček, Car-log, Čtenářský deník, Rozcestník</div>
+      <div class="used">Byty, Rodinné finance, Akcie a ETF, Plánovač, Jídelníček, Car-log, Osobní doklady, Čtenářský deník, Rozcestník</div>
     </div>
     <div class="pattern">
       <h3>Node aplikace na Renderu</h3>
@@ -275,7 +276,7 @@
     <div class="pattern">
       <h3>Osobní data mimo git</h3>
       <p>Repozitáře jsou veřejné, takže skutečná čísla, známky ani zdrojové Excely do nich nepatří. Data žijí v databázi, lokální kopie v ignorované složce, k ukázce slouží smyšlená demo data.</p>
-      <div class="used">Byty, Rodinné finance, Car-log, Čtenářský deník, Lukas University</div>
+      <div class="used">Byty, Rodinné finance, Car-log, Osobní doklady, Čtenářský deník, Lukas University</div>
     </div>
   </div>
 
@@ -738,6 +739,45 @@
       </div>
     </div>
     <p class="tip"><strong>Tip:</strong> nový záznam dostane číslo už v prohlížeči. Když u pumpy vypadne signál a uložení se zopakuje, databáze pozná, že jde o tentýž záznam, a nezaloží druhý.</p>
+  </article>
+
+  <article class="project" id="doklady" style="--c:var(--c-dok)">
+    <header>
+      <h3>Osobní doklady</h3>
+      <div class="links">
+        <a href="https://jakubpechoucek-glitch.github.io/osobni_doklady/?demo">Ukázka s demo daty</a>
+        <a href="https://jakubpechoucek-glitch.github.io/osobni_doklady/">Web (přihlášení)</a>
+        <a href="https://github.com/jakubpechoucek-glitch/osobni_doklady">Kód a README</a>
+      </div>
+    </header>
+    <p class="what">Evidence osobních dokladů rodiny: pasy, občanky, řidičáky, víza. Hlídá den, kdy začít vyřizovat nový doklad, a do dvou klepnutí otevře sken.</p>
+    <ul class="stack"><li>HTML/CSS</li><li>Vanilla JS</li><li>Supabase (4 tabulky, RLS)</li><li>Skeny v Dropboxu</li><li>Společné přihlášení</li><li>GitHub Pages</li></ul>
+    <div class="cols">
+      <div>
+        <h4>Co umí</h4>
+        <ul>
+          <li>Přehled podle naléhavosti: prošlý, začít řešit, vyřizuje se, doplnit, v pořádku; filtr podle osob a hledání</li>
+          <li>Předstih podle typu dokladu (pas 10 měsíců, občanka a řidičák 3 měsíce), jde změnit u typu i u jednoho dokladu</li>
+          <li>Přidání dokladu s návrhem platnosti, obnova přesune starý doklad do archivu</li>
+          <li>Číslo dokladu skryté za tlačítkem, s kopírováním do formulářů</li>
+          <li>Kontrola plánovaných cest: upozorní, když pas po návratu nebude platit aspoň 6 měsíců</li>
+          <li>Po výměně seznam míst, kde nahlásit nové číslo</li>
+          <li>Připomínka „začít vyřizovat“ do Google Kalendáře, vlastní typy dokladů</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Jak je to postavené</h4>
+        <ul>
+          <li>Soubory <code>index.html</code>, <code>styles.css</code>, <code>app.js</code>, <code>vypocty.js</code>, <code>uloziste.js</code>, <code>demo.js</code>; výpočty jsou bez práce se stránkou a mají vlastní testy</li>
+          <li>Tabulky <code>dok_typy</code>, <code>dok_doklady</code>, <code>dok_soubory</code>, <code>dok_ukoly</code> v Supabase Rozcestníku, chráněné <code>je_clen()</code>; přihlášení společné s Rozcestníkem</li>
+          <li>Osoby a plánované cesty čte z tabulek Rodinných cest, nic se nezapisuje dvakrát</li>
+          <li>Obnova dokladu se uloží jednou databázovou funkcí, takže nemůže zůstat napůl</li>
+          <li>Skeny zůstávají v Dropboxu, v databázi je jen odkaz; rodné číslo odmítne formulář i databáze</li>
+          <li>GitHub Pages z větve <code>main</code>; ukázka <code>?demo</code> běží v paměti na smyšlené rodině</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tip"><strong>Tip:</strong> u dokladů nehlídej konec platnosti, ale den, kdy začít. Pas s platností na 5 měsíců je na letišti v řadě zemí skoro stejně k ničemu jako prošlý.</p>
   </article>
 
   <article class="project" id="knihy" style="--c:var(--c-knihy)">

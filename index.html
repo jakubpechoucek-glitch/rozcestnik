@@ -33,6 +33,7 @@
     --knihy-bg: #f7e8c9; --knihy-ink: #4a2f14; --knihy-accent: #b07d2b;
     --zdr-bg: #e6f4ee;   --zdr-ink: #0f3d2e;   --zdr-accent: #e5484d;
     --auto-bg: #1c2b35;  --auto-ink: #e9eef1;  --auto-accent: #ffc928;
+    --dok-bg: #1f2f5c;   --dok-ink: #e8ecfa;   --dok-accent: #ffc47a;
     --error: #b3261e;
   }
   @media (prefers-color-scheme: dark) {
@@ -265,6 +266,11 @@
   .t-auto h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
   .t-auto .pill { color: var(--auto-accent); }
 
+  /* --- Osobní doklady: ochranný tisk z pasu --- */
+  .t-dok { background: var(--dok-bg) repeating-radial-gradient(circle at 105% -40%, transparent 0 9px, rgba(255,255,255,.055) 9px 10px); color: var(--dok-ink); }
+  .t-dok h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
+  .t-dok .pill { color: var(--dok-accent); }
+
   .t-knihy { background: var(--knihy-bg); color: var(--knihy-ink); }
   .t-knihy h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
   .t-knihy .pill { color: var(--knihy-accent); }
@@ -464,6 +470,11 @@
       <a class="tile t-auto" data-chraneno href="https://jakubpechoucek-glitch.github.io/car-log/">
         <span class="ico" aria-hidden="true">🚗</span>
         <span class="txt"><h3>Car-log <span class="pill">WEB</span></h3><p>Tankování, spotřeba, náklady a termíny rodinných aut.</p></span>
+      </a>
+
+      <a class="tile t-dok" data-chraneno href="https://jakubpechoucek-glitch.github.io/osobni_doklady/">
+        <span class="ico" aria-hidden="true">🪪</span>
+        <span class="txt"><h3>Osobní doklady <span class="pill">WEB</span></h3><p>Pasy, občanky a řidičáky: kdy začít vyřizovat nové a kde je sken.</p></span>
       </a>
 
     </div>

@@ -154,8 +154,6 @@
     box-shadow: 0 12px 26px -14px rgba(0,0,0,.4);
   }
   .tile:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-  /* aplikace, která ještě nemá adresu: <div class="tile … pripravuje">, na nic neklikne */
-  .tile.pripravuje, .tile.pripravuje:hover { transform: none; box-shadow: none; cursor: default; }
   .tile .ico {
     flex: none;
     width: 52px; height: 52px;
@@ -463,11 +461,10 @@
         <span class="txt"><h3>Jídelníček <span class="pill">WEB</span></h3><p>Co se bude vařit příští týden: hlasování, recepty, nákupní seznam.</p></span>
       </a>
 
-      <!-- Až bude Car-log na webu: <a class="tile t-auto" data-chraneno href="https://jakubpechoucek-glitch.github.io/car-log/">, štítek WEB -->
-      <div class="tile t-auto pripravuje">
+      <a class="tile t-auto" data-chraneno href="https://jakubpechoucek-glitch.github.io/car-log/">
         <span class="ico" aria-hidden="true">🚗</span>
-        <span class="txt"><h3>Car-log <span class="pill">PŘIPRAVUJE SE</span></h3><p>Tankování, spotřeba, náklady a termíny rodinných aut.</p></span>
-      </div>
+        <span class="txt"><h3>Car-log <span class="pill">WEB</span></h3><p>Tankování, spotřeba, náklady a termíny rodinných aut.</p></span>
+      </a>
 
     </div>
   </section>
@@ -565,7 +562,7 @@
     smaz.addEventListener("click", () => { vstup.value = ""; filtruj(); vstup.focus(); });
     vstup.addEventListener("keydown", (e) => {
       if (e.key === "Escape") { vstup.value = ""; filtruj(); }
-      if (e.key === "Enter") { const prvni = document.querySelector(".skupina .tile:not([hidden])"); if (prvni && vstup.value) (prvni.matches("a") ? prvni : prvni.querySelector("a"))?.click(); }
+      if (e.key === "Enter") { const prvni = document.querySelector(".skupina .tile:not([hidden])"); if (prvni && vstup.value) (prvni.matches("a") ? prvni : prvni.querySelector("a")).click(); }
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); vstup.focus(); }

@@ -32,6 +32,7 @@
     --jid-bg: #5a2a17;   --jid-ink: #fdeee3;   --jid-accent: #ffc56b;  --jid-leaf: #8fd694;
     --knihy-bg: #f7e8c9; --knihy-ink: #4a2f14; --knihy-accent: #b07d2b;
     --zdr-bg: #e6f4ee;   --zdr-ink: #0f3d2e;   --zdr-accent: #e5484d;
+    --auto-bg: #1c2b35;  --auto-ink: #e9eef1;  --auto-accent: #ffc928;
     --error: #b3261e;
   }
   @media (prefers-color-scheme: dark) {
@@ -153,6 +154,8 @@
     box-shadow: 0 12px 26px -14px rgba(0,0,0,.4);
   }
   .tile:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+  /* aplikace, která ještě nemá adresu: <div class="tile … pripravuje">, na nic neklikne */
+  .tile.pripravuje, .tile.pripravuje:hover { transform: none; box-shadow: none; cursor: default; }
   .tile .ico {
     flex: none;
     width: 52px; height: 52px;
@@ -258,6 +261,11 @@
   .t-plnv { background: var(--plnv-bg); color: var(--plnv-ink); }
   .t-plnv h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
   .t-plnv .pill { color: var(--plnv-sun); }
+
+  /* --- Car-log: noční silnice, žlutá z palubky --- */
+  .t-auto { background: var(--auto-bg); color: var(--auto-ink); }
+  .t-auto h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
+  .t-auto .pill { color: var(--auto-accent); }
 
   .t-knihy { background: var(--knihy-bg); color: var(--knihy-ink); }
   .t-knihy h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
@@ -455,6 +463,12 @@
         <span class="txt"><h3>Jídelníček <span class="pill">WEB</span></h3><p>Co se bude vařit příští týden: hlasování, recepty, nákupní seznam.</p></span>
       </a>
 
+      <!-- Až bude Car-log na webu: <a class="tile t-auto" data-chraneno href="https://jakubpechoucek-glitch.github.io/car-log/">, štítek WEB -->
+      <div class="tile t-auto pripravuje">
+        <span class="ico" aria-hidden="true">🚗</span>
+        <span class="txt"><h3>Car-log <span class="pill">PŘIPRAVUJE SE</span></h3><p>Tankování, spotřeba, náklady a termíny rodinných aut.</p></span>
+      </div>
+
     </div>
   </section>
 
@@ -551,7 +565,7 @@
     smaz.addEventListener("click", () => { vstup.value = ""; filtruj(); vstup.focus(); });
     vstup.addEventListener("keydown", (e) => {
       if (e.key === "Escape") { vstup.value = ""; filtruj(); }
-      if (e.key === "Enter") { const prvni = document.querySelector(".skupina .tile:not([hidden])"); if (prvni && vstup.value) (prvni.matches("a") ? prvni : prvni.querySelector("a")).click(); }
+      if (e.key === "Enter") { const prvni = document.querySelector(".skupina .tile:not([hidden])"); if (prvni && vstup.value) (prvni.matches("a") ? prvni : prvni.querySelector("a"))?.click(); }
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); vstup.focus(); }

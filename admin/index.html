@@ -94,7 +94,7 @@
   // Čitelné názvy projektů podle krátkého názvu z adresy (jen veřejné názvy dlaždic).
   const PROJEKTY = {
     "pudorysy-cvrcovice": "Půdorysy Cvrčovice", "stavebnidennik": "Stavební deník", "assets_dashboard": "Financování RD",
-    "bytykpronajmu": "Byty k pronájmu", "rodinne-finance": "Rodinné finance", "akcie": "Akcie a ETF", "smenne-kurzy": "Směnné kurzy",
+    "bytykpronajmu": "Byty k pronájmu", "rodinne-finance": "Rodinné finance", "akcie": "Akcie a ETF", "smenne-kurzy": "Směnné kurzy", "smenne_kurzy": "Směnné kurzy",
     "statni-dluhopisy": "Státní dluhopisy", "news-podcast": "Morning Briefing", "planovac": "Plánovač",
     "rodinne-cesty": "Rodinné cesty", "jidelnicek": "Jídelníček", "ctenarsky-denik": "Čtenářský deník", "osobni_doklady": "Osobní doklady",
     "health-dashboard-5621": "Zdravotní přehled", "akcie": "Akcie a ETF", "lukas-university": "Lukas University", "mathpractise": "Math Practice",
@@ -121,7 +121,7 @@
   function demoData() {
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const lide = [["alex@example.test", "Alex Demo"], ["bara@example.test", "Bára Demo"], ["cyril@example.test", "Cyril Demo"], ["dana@example.test", "Dana Demo"]];
-    const vahy = { "rodinne-finance": 9, "planovac": 8, "jidelnicek": 7, "rodinne-cesty": 5, "ctenarsky-denik": 3, "stavebnidennik": 2, "smenne-kurzy": 2, "mathpractise": 2, "lukas-university": 1 };
+    const vahy = { "rodinne-finance": 9, "planovac": 8, "jidelnicek": 7, "rodinne-cesty": 5, "ctenarsky-denik": 3, "stavebnidennik": 2, "smenne_kurzy": 2, "mathpractise": 2, "lukas-university": 1 };
     const slugs = Object.keys(vahy), soucet = slugs.reduce((a, k) => a + vahy[k], 0);
     const rows = []; const ted = Date.now();
     for (let d = 0; d < 365; d++) {

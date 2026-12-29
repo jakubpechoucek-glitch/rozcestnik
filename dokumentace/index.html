@@ -256,12 +256,12 @@
     <div class="pattern">
       <h3>Supabase jako databáze a přihlášení</h3>
       <p>Postgres v cloudu s přihlášením. Data chrání pravidla přímo v databázi (Row Level Security), takže kód i repozitář můžou být veřejné a data stejně uvidí jen členové rodiny.</p>
-      <div class="used">Byty, Rodinné finance, Akcie a ETF, Plánovač, Jídelníček, Car-log, Osobní doklady, Čtenářský deník, Rozcestník</div>
+      <div class="used">Byty, Rodinné finance, Akcie a ETF, Směnné kurzy, Plánovač, Jídelníček, Car-log, Osobní doklady, Čtenářský deník, Rozcestník</div>
     </div>
     <div class="pattern">
       <h3>Node aplikace na Renderu</h3>
       <p>Když je potřeba vlastní backend (API, plánované úlohy, SQLite), běží aplikace na Renderu. Na free tarifu server po nečinnosti usne a první načtení trvá asi minutu.</p>
-      <div class="used">Směnné kurzy, Lukas University</div>
+      <div class="used">Lukas University</div>
     </div>
     <div class="pattern">
       <h3>Excel → aplikace</h3>
@@ -501,31 +501,36 @@
     <header>
       <h3>Směnné kurzy</h3>
       <div class="links">
-        <a href="https://smenne-kurzy.onrender.com">Web</a>
+        <a href="https://jakubpechoucek-glitch.github.io/smenne_kurzy/?demo">Ukázka s demo daty</a>
+        <a href="https://jakubpechoucek-glitch.github.io/smenne_kurzy/">Web (přihlášení)</a>
         <a href="https://github.com/jakubpechoucek-glitch/smenne_kurzy">Kód</a>
       </div>
     </header>
-    <p class="what">Sledování kurzů CZK ↔ EUR, GBP, PHP, USD s historií za 12 měsíců, portfoliem a alarmy.</p>
-    <ul class="stack"><li>React + TypeScript</li><li>Vite</li><li>Tailwind</li><li>Recharts</li><li>Express</li><li>SQLite</li><li>Render</li></ul>
+    <p class="what">Odpovídá na otázku, jestli se dnes vyplatí směnit peníze (hlavně EUR → CZK), kde je směnit a jestli má smysl čekat.</p>
+    <ul class="stack"><li>Vanilla JS</li><li>Vlastní SVG grafy</li><li>Supabase + RLS</li><li>pg_cron</li><li>Kurzy ČNB</li><li>GitHub Pages</li></ul>
     <div class="cols">
       <div>
         <h4>Co umí</h4>
         <ul>
-          <li>Dashboard s aktuálními kurzy a hodnotou portfolia v Kč</li>
-          <li>Grafy vývoje kurzů za rok, převodník</li>
-          <li>Alarmy při dosažení cílového kurzu</li>
+          <li>Verdikt dobrý / průměrný / slabý kurz podle toho, kolik procent dnů za poslední rok bylo horších, se stupnicí všech dnů od nejhoršího po nejlepší</li>
+          <li>Kde směnit: Exchange (skutečný devizový lístek) proti Revolutu (odhad podle ceníku a tarifu, jde zpřesnit kurzem z aplikace), po poplatcích, pro „mám“ i „potřebuji“</li>
+          <li>Graf od roku 2020, nejlepší a nejhorší den, kurzy po měsících; páry CZK, EUR, USD, GBP, PHP oběma směry</li>
+          <li>Čekat?: zpětná zkouška na skutečných kurzech, jak by dopadla směna hned, natřikrát nebo až při dobrém kurzu</li>
+          <li>Hlídání konkrétního nebo výjimečně dobrého kurzu, upozornění v aplikaci a e-mailem</li>
         </ul>
       </div>
       <div>
         <h4>Jak je to postavené</h4>
         <ul>
-          <li>Frontend a backend v jednom repozitáři (<code>frontend/</code>, <code>backend/</code>)</li>
-          <li>Kurzy z <a href="https://www.frankfurter.app/">Frankfurter API</a>: zdarma, bez API klíče</li>
-          <li>Plánovač na serveru pravidelně stahuje kurzy a hlídá alarmy</li>
+          <li>Soubory: <code>index.html</code>, <code>css/style.css</code>, <code>js/app.js</code> (obrazovky), <code>js/vypocty.js</code> (výpočty bez vazby na stránku), <code>js/graf.js</code>, <code>js/uloziste.js</code>, <code>js/demo.js</code>, <code>supabase/schema.sql</code>, <code>tests/</code></li>
+          <li>Kurzy ČNB jsou v tabulce <code>akc_kurzy</code> společné s Akciemi a Car-logem, k tomu čtyři tabulky <code>kur_*</code> v rodinném Supabase s Row Level Security; přihlášení společné s Rozcestníkem</li>
+          <li>Kurzy ČNB a lístek Exchange stahuje přímo databáze (rozšíření <code>http</code>), aplikace je obnoví při otevření, když jsou staré</li>
+          <li>Hlídání kontroluje každý pracovní den odpoledne plánovač <code>pg_cron</code> v databázi, e-mail posílá služba Resend s klíčem uloženým v Supabase Vault</li>
+          <li>Statický web na GitHub Pages, režim <code>?demo</code> se smyšlenými kurzy. Původní verze (React, Express a SQLite na Renderu) zůstala jen v historii gitu</li>
         </ul>
       </div>
     </div>
-    <p class="tip"><strong>Tip:</strong> Frankfurter je nejjednodušší zdroj kurzů ECB pro hobby projekty, protože nevyžaduje žádnou registraci.</p>
+    <p class="tip"><strong>Tip:</strong> free server, který po nečinnosti usne, se na hlídání nehodí, protože ve spánku nic nehlídá a databázi v souboru při restartu ztratí. Plánovač přímo v databázi tenhle problém nemá.</p>
   </article>
 
   <article class="project" id="dluhopisy" style="--c:var(--c-bond)">
@@ -555,7 +560,7 @@
         </ul>
       </div>
     </div>
-    <p class="tip"><strong>Tip:</strong> React bez buildu je skvělý na rychlý prototyp kalkulačky. Pro větší aplikaci se vyplatí Vite (viz Směnné kurzy).</p>
+    <p class="tip"><strong>Tip:</strong> React bez buildu je skvělý na rychlý prototyp kalkulačky. Pro větší aplikaci se vyplatí nástroj Vite, který ji sestaví předem.</p>
   </article>
 
   <article class="project" id="podcast" style="--c:var(--c-pod)">

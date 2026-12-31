@@ -17,7 +17,6 @@
 
     /* barvy jednotlivých dlaždic */
     --plan-bg: #17325c;  --plan-ink: #dce8ff;  --plan-grid: rgba(220,232,255,.09);
-    --diary-bg: #f3ead8; --diary-ink: #3b2f1c; --diary-rule: #e2d4b6; --diary-hazard: #f2b705;
     --home-bg: #fdf1e6;  --home-ink: #7a3e12;  --home-accent: #e07a2e;
     --bond-bg: #ffffff;  --bond-ink: #12324a;  --bond-accent: #1f7a5c;
     --fx-bg: #0f1a17;    --fx-ink: #d8f3e7;    --fx-accent: #3ddc97;  --fx-down: #ff7a6b;
@@ -39,7 +38,6 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #121214; --text: #ececef; --muted: #9b9aa2; --line: #2b2b30; --tile: #1c1c20;
-      --diary-bg: #2a2418; --diary-ink: #f0e3c6; --diary-rule: #3a3222;
       --home-bg: #2b1d12;  --home-ink: #ffd2ad;
       --bond-bg: #16212b;  --bond-ink: #d6e8f5; --bond-accent: #4cc79a;
       --zdr-bg: #13271f;   --zdr-ink: #d3f0e3;  --zdr-accent: #ff6b70;
@@ -49,7 +47,6 @@
   }
   :root[data-theme="dark"] {
     --bg: #121214; --text: #ececef; --muted: #9b9aa2; --line: #2b2b30; --tile: #1c1c20;
-    --diary-bg: #2a2418; --diary-ink: #f0e3c6; --diary-rule: #3a3222;
     --home-bg: #2b1d12;  --home-ink: #ffd2ad;
     --bond-bg: #16212b;  --bond-ink: #d6e8f5; --bond-accent: #4cc79a;
     --knihy-bg: #2e2412; --knihy-ink: #f3e2b8;
@@ -204,18 +201,6 @@
   }
   .t-plan h3 { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 1rem; letter-spacing: 0; }
 
-  /* --- Stavební deník: papír + výstražný pruh --- */
-  .t-diary {
-    background-color: var(--diary-bg);
-    background-image: repeating-linear-gradient(transparent 0 27px, var(--diary-rule) 27px 28px);
-    color: var(--diary-ink);
-  }
-  .t-diary::before {
-    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px;
-    background: repeating-linear-gradient(-45deg, var(--diary-hazard) 0 10px, #1c1c1e 10px 20px);
-  }
-  .t-diary h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; }
-
   /* --- Financování RD --- */
   .t-home { background: var(--home-bg); color: var(--home-ink); }
 
@@ -314,9 +299,9 @@
 
   /* --- Dokumentace: otevřená kniha s kódem --- */
   .t-docs { background: var(--tile); color: var(--text); border-color: var(--line); }
-  .t-docs .ico, .t-bond .ico, .t-diary .ico, .t-home .ico { background: rgba(0,0,0,.07); }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .t-docs .ico, :root:not([data-theme="light"]) .t-bond .ico, :root:not([data-theme="light"]) .t-diary .ico, :root:not([data-theme="light"]) .t-home .ico { background: rgba(255,255,255,.1); } }
-  :root[data-theme="dark"] .t-docs .ico, :root[data-theme="dark"] .t-bond .ico, :root[data-theme="dark"] .t-diary .ico, :root[data-theme="dark"] .t-home .ico { background: rgba(255,255,255,.1); }
+  .t-docs .ico, .t-bond .ico, .t-home .ico { background: rgba(0,0,0,.07); }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .t-docs .ico, :root:not([data-theme="light"]) .t-bond .ico, :root:not([data-theme="light"]) .t-home .ico { background: rgba(255,255,255,.1); } }
+  :root[data-theme="dark"] .t-docs .ico, :root[data-theme="dark"] .t-bond .ico, :root[data-theme="dark"] .t-home .ico { background: rgba(255,255,255,.1); }
   .t-docs h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
 
   /* --- Backlog nápadů --- */
@@ -393,11 +378,6 @@
       <a class="tile t-plan" href="https://jakubpechoucek-glitch.github.io/pudorysy-Cvrcovice/">
         <span class="ico" aria-hidden="true">📐</span>
         <span class="txt"><h3>Půdorysy&nbsp;Cvrčovice <span class="pill">WEB</span></h3><p>Interaktivní půdorysy domu: dveře, okna, povrchy, nábytek, EZS, svítidla.</p></span>
-      </a>
-
-      <a class="tile t-diary" href="https://jakubpechoucek-glitch.github.io/stavebnidennik/">
-        <span class="ico" aria-hidden="true">📓</span>
-        <span class="txt"><h3>Stavební deník <span class="pill">WEB</span></h3><p>Záznamy z průběhu stavby den po dni.</p></span>
       </a>
 
       <a class="tile t-home" data-chraneno href="https://jakubpechoucek-glitch.github.io/assets_dashboard/">

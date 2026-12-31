@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Přístupy rodiny</title>
+<link rel="icon" href="../ikona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../ikona-180.png">
 <meta name="robots" content="noindex">
 <style>
   :root {
@@ -83,7 +85,7 @@
   <div id="app"><p class="empty">Načítám…</p></div>
 </div>
 <script src="../vendor/supabase-js-2.45.4.js"></script>
-<script src="../auth.js"></script>
+<script src="../auth.js?v=2"></script>
 <script>
 (function () {
   "use strict";
@@ -94,15 +96,17 @@
   // Čitelné názvy projektů podle krátkého názvu z adresy (jen veřejné názvy dlaždic).
   const PROJEKTY = {
     "pudorysy-cvrcovice": "Půdorysy Cvrčovice", "stavebnidennik": "Stavební deník", "assets_dashboard": "Financování RD",
-    "bytykpronajmu": "Byty k pronájmu", "rodinne-finance": "Rodinné finance", "akcie": "Akcie a ETF", "smenne-kurzy": "Směnné kurzy", "smenne_kurzy": "Směnné kurzy",
+    "bytykpronajmu": "Byty k pronájmu", "rodinne-finance": "Rodinné finance", "akcie": "Akcie a ETF", "smenne_kurzy": "Směnné kurzy",
     "statni-dluhopisy": "Státní dluhopisy", "news-podcast": "Morning Briefing", "planovac": "Plánovač",
-    "rodinne-cesty": "Rodinné cesty", "jidelnicek": "Jídelníček", "ctenarsky-denik": "Čtenářský deník", "osobni_doklady": "Osobní doklady",
-    "health-dashboard-5621": "Zdravotní přehled", "akcie": "Akcie a ETF", "lukas-university": "Lukas University", "mathpractise": "Math Practice",
+    "rodinne-cesty": "Rodinné cesty", "jidelnicek": "Jídelníček", "car-log": "Car-log", "ctenarsky-denik": "Čtenářský deník", "osobni_doklady": "Osobní doklady",
+    "health-dashboard-5621": "Zdravotní přehled", "lukas-university": "Lukas University", "mathpractise": "Math Practice",
   };
   const nazev = (slug) => PROJEKTY[slug] || slug;
+  const PREJMENOVANE = { "smenne-kurzy": "smenne_kurzy" };             // starší záznamy pod dřívější adresou
+  const VYRAZENE = new Set(["stavebnidennik"]);                        // už není na Rozcestníku, ukáže se jen se starými záznamy
   const DAY = 86400000;
 
-  const S = { rows: [], lide: new Map(), moje: "", f: { dny: 30, osoba: "", projekt: "", skryt: false }, mira: "otevreni", tab: "prehled" };
+  const S = { rows: [], lide: new Map(), moje: "", f: { dny: 30, osoba: "", projekt: "", skryt: false, mira: "otevreni" }, tab: "prehled" };
 
   function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
   const krestni = (jmeno) => String(jmeno || "").split(" ")[0] || "?";
@@ -121,7 +125,7 @@
   function demoData() {
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     const lide = [["alex@example.test", "Alex Demo"], ["bara@example.test", "Bára Demo"], ["cyril@example.test", "Cyril Demo"], ["dana@example.test", "Dana Demo"]];
-    const vahy = { "rodinne-finance": 9, "planovac": 8, "jidelnicek": 7, "rodinne-cesty": 5, "ctenarsky-denik": 3, "stavebnidennik": 2, "smenne_kurzy": 2, "mathpractise": 2, "lukas-university": 1 };
+    const vahy = { "rodinne-finance": 9, "planovac": 8, "jidelnicek": 7, "rodinne-cesty": 5, "ctenarsky-denik": 3, "car-log": 2, "smenne_kurzy": 2, "mathpractise": 2, "lukas-university": 1 };
     const slugs = Object.keys(vahy), soucet = slugs.reduce((a, k) => a + vahy[k], 0);
     const rows = []; const ted = Date.now();
     for (let d = 0; d < 365; d++) {
@@ -156,7 +160,7 @@
     const cl = await db.from("clenove").select("email,jmeno");
     if (cl.error) throw cl.error;
     const sess = await db.auth.getSession();
-    return { rows: vse.map((r) => ({ ...r, cas: new Date(r.cas) })), lide: new Map(cl.data.map((c) => [String(c.email).toLowerCase(), c.jmeno])), moje: String(sess.data.session?.user?.email || "").toLowerCase() };
+    return { rows: vse.map((r) => ({ ...r, projekt: PREJMENOVANE[r.projekt] || r.projekt, cas: new Date(r.cas) })), lide: new Map(cl.data.map((c) => [String(c.email).toLowerCase(), c.jmeno])), moje: String(sess.data.session?.user?.email || "").toLowerCase() };
   }
 
   /* ---------- výpočty ---------- */
@@ -208,7 +212,7 @@
     const card = el("div", "card"); card.append(el("h2", null, "Které projekty se používají"));
     card.append(el("p", "note", "Otevření = kliknutí na dlaždici + přímé vstupy do aplikace (bez dvojího počítání)."));
     const m = spocti(op, (r) => r.projekt);
-    Object.keys(PROJEKTY).forEach((s) => { if (!m.has(s)) m.set(s, 0); });
+    Object.keys(PROJEKTY).forEach((s) => { if (!m.has(s) && !VYRAZENE.has(s)) m.set(s, 0); });
     const radky = [...m.entries()].sort((a, b) => b[1] - a[1] || nazev(a[0]).localeCompare(nazev(b[0]), "cs"));
     const max = Math.max(1, ...radky.map((r) => r[1]));
     const posl = new Map(); S.rows.forEach((r) => { if (!(S.f.osoba && r.email !== S.f.osoba)) posl.set(r.projekt, Math.max(posl.get(r.projekt) || 0, r.cas.getTime())); });

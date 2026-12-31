@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dokumentace projektů</title>
 <meta name="description" content="Jak jsou postavené moje projekty z Rozcestníku – technologie, data, hosting a tipy pro inspiraci.">
+<link rel="icon" href="../ikona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../ikona-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -19,7 +21,7 @@
     --link: #1f5fbf;
 
     /* barvy projektů – stejné jako dlaždice na Rozcestníku */
-    --c-plan: #17325c; --c-diary: #f2b705; --c-home: #e07a2e; --c-byty: #c8902e;
+    --c-plan: #17325c; --c-home: #e07a2e; --c-byty: #c8902e;
     --c-fin: #163d32;  --c-akc: #10223a;  --c-fx: #1fa36b;    --c-bond: #1f7a5c; --c-pod: #e0604f;
     --c-uni: #7a2440;  --c-roz: #1c1c1e;   --c-math: #26245c; --c-plnv: #0e4a4c; --c-jid: #5a2a17; --c-zdr: #e5484d; --c-knihy: #b07d2b; --c-cesty: #0f6b78; --c-auto: #4a6678; --c-dok: #1f2f5c;
   }
@@ -192,12 +194,11 @@
       <strong>Stavební kameny</strong><span class="sub">6 postupů, které se opakují</span></a></li>
     <li><a href="#projekty" style="--q:#2a78d6">
       <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
-      <strong>Projekty</strong><span class="sub">19 projektů do detailu</span></a></li>
+      <strong>Projekty</strong><span class="sub">18 projektů do detailu</span></a></li>
   </ul>
 
   <nav class="toc" aria-label="Projekty">
     <a href="#pudorysy" style="--c:var(--c-plan)">Půdorysy</a>
-    <a href="#denik" style="--c:var(--c-diary)">Stavební deník</a>
     <a href="#financovani" style="--c:var(--c-home)">Financování RD</a>
     <a href="#byty" style="--c:var(--c-byty)">Byty k pronájmu</a>
     <a href="#finance" style="--c:var(--c-fin)">Rodinné finance</a>
@@ -251,7 +252,7 @@
     <div class="pattern">
       <h3>Statický web na GitHub Pages</h3>
       <p>Jen HTML, CSS a JavaScript bez serveru a bez buildu. Hosting je zdarma, nasazení = push do <code>main</code>. Nejjednodušší cesta, jak dostat nápad na web.</p>
-      <div class="used">Půdorysy, Stavební deník, Financování RD, Byty, Rodinné finance, Akcie a ETF, Dluhopisy, Plánovač, Jídelníček, Car-log, Osobní doklady, Čtenářský deník, Rozcestník</div>
+      <div class="used">Půdorysy, Financování RD, Byty, Rodinné finance, Akcie a ETF, Dluhopisy, Plánovač, Jídelníček, Car-log, Osobní doklady, Čtenářský deník, Rozcestník</div>
     </div>
     <div class="pattern">
       <h3>Supabase jako databáze a přihlášení</h3>
@@ -315,38 +316,6 @@
     <p class="tip"><strong>Tip:</strong> s parametrem <code>?edit</code> se zapne editor souřadnic. Klikneš do půdorysu a vypíšou se pixely pro nový bod, takže body nemusíš měřit ručně.</p>
   </article>
 
-  <article class="project" id="denik" style="--c:var(--c-diary)">
-    <header>
-      <h3>Stavební deník</h3>
-      <div class="links">
-        <a href="https://jakubpechoucek-glitch.github.io/stavebnidennik/">Web</a>
-        <a href="https://github.com/jakubpechoucek-glitch/stavebnidennik">Kód</a>
-      </div>
-    </header>
-    <p class="what">Zápisy z kontrolních dnů na stavbě a úkoly, které z nich vyplývají.</p>
-    <ul class="stack"><li>HTML/CSS</li><li>Vanilla JS</li><li>Firebase Firestore</li><li>GitHub Pages</li></ul>
-    <div class="cols">
-      <div>
-        <h4>Co umí</h4>
-        <ul>
-          <li>Kontrolní dny: kdo byl přítomen, průběh prací, změny</li>
-          <li>Úkoly s odpovědnou osobou a stavem, filtr podle lidí a rolí</li>
-          <li>Souhrnná tabulka a statistiky splněných úkolů</li>
-          <li>Přidání nového kontrolního dne a úprava úkolů přímo na webu</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Jak je to postavené</h4>
-        <ul>
-          <li>Čtyři soubory: <code>index.html</code>, <code>style.css</code>, <code>app.js</code>, <code>data.js</code></li>
-          <li>Úvodní zápisy jsou v <code>data.js</code>, změny se ukládají do Firestore</li>
-          <li>Firebase se načítá přímo z CDN, nic se neinstaluje</li>
-        </ul>
-      </div>
-    </div>
-    <p class="tip"><strong>Tip:</strong> pro malou aplikaci, kam má zapisovat víc lidí, je Firestore nejrychlejší start: databáze bez vlastního serveru jen se dvěma skripty z CDN.</p>
-  </article>
-
   <article class="project" id="financovani" style="--c:var(--c-home)">
     <header>
       <h3>Financování RD</h3>
@@ -355,26 +324,26 @@
         <a href="https://jakubpechoucek-glitch.github.io/assets_dashboard/">Web (přihlášení)</a>
       </div>
     </header>
-    <p class="what">Dashboard výdajů na stavbu domu: měsíční výdaje, rozpad podle kategorií a poslední pohyby.</p>
-    <ul class="stack"><li>Jeden HTML soubor</li><li>Chart.js</li><li>Google Sheets</li><li>GitHub Pages</li></ul>
+    <p class="what">Přehled výdajů na stavbu domu: měsíční výdaje, za co se platí, jednotlivé platby a harmonogram výstavby.</p>
+    <ul class="stack"><li>Jeden HTML soubor</li><li>Chart.js</li><li>Supabase + RLS</li><li>GitHub Pages</li></ul>
     <div class="cols">
       <div>
         <h4>Co umí</h4>
         <ul>
           <li>Graf měsíčních výdajů a nákladů podle kategorií</li>
-          <li>Poslední pohyby a tabulka všech položek</li>
+          <li>Platby a rozpočet s úpravami přímo na webu, harmonogram výstavby</li>
         </ul>
       </div>
       <div>
         <h4>Jak je to postavené</h4>
         <ul>
-          <li>Data se dál zapisují do Google tabulky, web si ji stáhne jako CSV (<code>/export?format=csv</code>)</li>
+          <li>Data jsou v tabulkách <code>rd_*</code> v rodinném Supabase, čtou a upravují je jen přihlášení členové rodiny</li>
           <li>Repozitář je soukromý, web je za společným přihlášením rodiny</li>
-          <li>Režim <code>?demo</code> přeskočí přihlášení i Google tabulku a vykreslí smyšlenou stavbu</li>
+          <li>Režim <code>?demo</code> přeskočí přihlášení a vykreslí smyšlenou stavbu</li>
         </ul>
       </div>
     </div>
-    <p class="tip"><strong>Tip:</strong> Google tabulka jako „databáze“ je ideální, když už data někdo v tabulce vede. Web jen kreslí grafy a nic se nepřepisuje.</p>
+    <p class="tip"><strong>Tip:</strong> tabulka z Excelu nebo Googlu je dobrý začátek. Jakmile do ní zapisuje víc lidí nebo jsou v ní citlivá čísla, vyplatí se data přesunout do databáze za přihlášení.</p>
   </article>
 
   <article class="project" id="byty" style="--c:var(--c-byty)">
@@ -605,21 +574,21 @@
         <a href="https://github.com/jakubpechoucek-glitch/planovac">Kód a README</a>
       </div>
     </header>
-    <p class="what">Rodinný kalendář volna: kdy má Lukáš prázdniny v ISM, kdy je Matěj volný na UCL, kolik zbývá Janě z 25 dnů dovolené a kdy můžeme vyrazit spolu. O cestách po jihovýchodní Asii hlasují všichni čtyři.</p>
+    <p class="what">Rodinný kalendář volna: kdy mají děti prázdniny, kolik komu zbývá dovolené a kdy můžeme vyrazit spolu. O tom, kam pojedeme, hlasuje celá rodina.</p>
     <ul class="stack"><li>Jeden HTML soubor</li><li>Supabase (6 tabulek, RLS)</li><li>Společné přihlášení</li><li>GitHub Pages</li></ul>
     <div class="cols">
       <div>
         <h4>Co umí</h4>
         <ul>
           <li>Roční přehled: řádek pro každého, vybarvené dny volna, svátky a řádek „Spolu“; společné volno od 3 dní je v rámečku</li>
-          <li>Rozpracované návrhy v Přehledu: kdo ještě nenavrhl destinaci nebo nehlasoval (Jana, Jakub, Lukáš povinně, Matěj nepovinně), odznak na záložce s počtem úkolů pro přihlášeného</li>
-          <li>Kdo je kde: soukromé a služební cesty kohokoli z rodiny (např. Matěj v Čechách přes reading week), které se nepočítají do společného volna; Janina soukromá cesta čerpá dovolenou</li>
+          <li>Rozpracované návrhy v Přehledu: kdo ještě nenavrhl destinaci nebo nehlasoval, odznak na záložce s počtem úkolů pro přihlášeného</li>
+          <li>Kdo je kde: soukromé a služební cesty kohokoli z rodiny, které se nepočítají do společného volna; soukromá cesta čerpá dovolenou</li>
           <li>Lety u cesty (datum + text, sloupec <code>plan_volno.lety</code>): v kalendáři Přehledu ✈ v daném dni, detail letu v bublině po najetí myší / klepnutí, po kliknutí se bublina připne a číslo letu je odkaz na Flightradar24; panel Kdo je kde ukazuje jen 4 nejbližší cesty</li>
-          <li>Výjimky ze svátků: „škola / práce i přes svátek“ (např. ISM učí 2. a 3. den ASEAN svátků) zruší volno jen konkrétnímu člověku</li>
-          <li>Společná volna: kdy mají volno Lukáš i Jakub a kolik dnů dovolené by si musela vzít Jana</li>
+          <li>Výjimky ze svátků: „škola / práce i přes svátek“ zruší volno jen konkrétnímu člověku</li>
+          <li>Společná volna: kdy mají děti a rodiče volno zároveň a kolik dnů dovolené by to stálo</li>
           <li>Nabídka volných termínů pro celou rodinu (od 3 dní) – návrh cesty se předvyplní jedním kliknutím</li>
-          <li>Návrh cesty = termín; každý k němu navrhne až 3 destinace (státy s vlajkou) a všichni hodnotí všechny destinace 1–5 hvězdičkami. Vybraná destinace potvrdí cestu a Janě rovnou odečte dovolenou</li>
-          <li>Počítadlo Janiny dovolené: nárok, vyčerpáno, naplánováno, zbývá</li>
+          <li>Návrh cesty = termín; každý k němu navrhne až 3 destinace (státy s vlajkou) a všichni hodnotí všechny destinace 1–5 hvězdičkami. Vybraná destinace potvrdí cestu a rovnou odečte dovolenou</li>
+          <li>Počítadlo dovolené: nárok, vyčerpáno, naplánováno, zbývá</li>
           <li>Úpravy volna, nově vyhlášených svátků a nastavení přímo na stránce</li>
         </ul>
       </div>
@@ -627,14 +596,14 @@
         <h4>Jak je to postavené</h4>
         <ul>
           <li>Tabulky <code>plan_volno</code>, <code>plan_svatky</code>, <code>plan_nastaveni</code>, <code>plan_cesty</code>, <code>plan_destinace</code>, <code>plan_hlasy</code> v Supabase Rozcestníku, chráněné <code>je_clen()</code></li>
-          <li>Dovolená se počítá v pracovních dnech; víkendy a filipínské svátky se neodečítají. Matějovi se počítá jen volno mimo výuku na UCL</li>
+          <li>Dovolená se počítá v pracovních dnech; víkendy a svátky se neodečítají. U studentů se počítá jen volno mimo výuku</li>
           <li>Trigger na serveru zapíše hlas vždy za přihlášeného, takže hlasovat za druhého nejde</li>
-          <li>Prázdniny ISM se jednorázově přepsaly z PDF kalendářů 2026/27 a 2027/28, svátky z Nager.Date a z kalendáře ISM, termíny UCL z oficiálního webu</li>
+          <li>Školní prázdniny se jednorázově přepsaly z veřejných kalendářů škol, svátky jsou z Nager.Date</li>
           <li>Režim <code>?demo</code> běží bez přihlášení se smyšlenými daty</li>
         </ul>
       </div>
     </div>
-    <p class="tip"><strong>Tip:</strong> nejdřív data, pak obrazovky. Když jsou prázdniny, svátky a pravidla („co je pracovní den“) v databázi, odpovědi typu „kdy můžeme jet a kolik to stojí Janinu dovolenou“ už jsou jen výpočet.</p>
+    <p class="tip"><strong>Tip:</strong> nejdřív data, pak obrazovky. Když jsou prázdniny, svátky a pravidla („co je pracovní den“) v databázi, odpovědi typu „kdy můžeme jet a kolik dovolené to stojí“ už jsou jen výpočet.</p>
   </article>
 
   <article class="project" id="cesty" style="--c:var(--c-cesty)">
@@ -655,7 +624,7 @@
           <li>Mapa světa se 177 oblastmi a časová osa s přehráváním; při letu proletí po oblouku letadélko, v měsíci s letem se osa zpomalí a několik letů v měsíci letí po sobě</li>
           <li>Filtr podle osob (všichni, společně, celá rodina, jednotlivě), statistiky zemí, cest a let na cestách, přiblížení na Asii</li>
           <li>Záložka <strong>Lety</strong> (odkaz <code>#lety</code>): přehled jen letů s hledáním a filtry, barevné označení (ověřeno / k ověření / k dořešení) a úprava přímo v řádku, včetně výběru letiště z hotového seznamu s polohou</li>
-          <li><strong>Flight entitlement</strong> (anglicky, odkaz <code>#entitlement</code>, <em>ve vývoji, ještě není ve veřejném webu</em>): sledování firemního nároku na letenky domů jako společné zásoby rodiny. Hlavní číslo je, kolik letenek ještě zbývá (i s tempem do konce smlouvy), dál ceny v originální měně s přepočtem do PHP a CZK, doplatek nad limit ceny (ke stržení ze mzdy) a záložku <strong>HR report</strong> ve tvaru tabulky zaměstnavatele (po letech a osobách, měsíce, Tickets / Used / Remaining) k tisku do PDF nebo stažení do CSV; paní z firmy jen potvrdí zbývající počty</li>
+          <li><strong>Flight entitlement</strong> (anglicky, odkaz <code>#entitlement</code>, ve vývoji, ještě není ve veřejném webu): sledování ročního limitu letenek pro rodinu. Kolik jich ještě zbývá, ceny v původní měně s přepočtem, doplatek nad limit a souhrnná tabulka k tisku do PDF nebo stažení do CSV</li>
           <li>Formulář nové návštěvy a potvrzení plánované cesty; plány se jednosměrně načítají z Plánovače a samy nic neodemknou</li>
           <li>Editor cest, pobytů a přesunů (letadlo, auto, vlak, autobus, loď) pro ruční opravy historických záznamů</li>
         </ul>
@@ -684,7 +653,7 @@
         <a href="https://github.com/jakubpechoucek-glitch/jidelnicek">Kód a README</a>
       </div>
     </header>
-    <p class="what">Týdenní jídelníček s hlasováním: ve všední dny večeře, když je přes den doma víc lidí, oběd. Jana, Lukáš a Jakub hodnotí návrhy hvězdičkami a vítěz rovnou plní nákupní seznam na den předem.</p>
+    <p class="what">Týdenní jídelníček s hlasováním: ve všední dny večeře, když je přes den doma víc lidí, oběd. Každý hodnotí návrhy hvězdičkami a vítěz rovnou plní nákupní seznam na den předem.</p>
     <ul class="stack"><li>Jeden HTML soubor</li><li>Supabase (7 tabulek, RLS)</li><li>Data z Plánovače</li><li>Společné přihlášení</li><li>GitHub Pages</li></ul>
     <div class="cols">
       <div>
@@ -703,7 +672,7 @@
         <h4>Jak je to postavené</h4>
         <ul>
           <li>Tabulky <code>jid_recepty</code>, <code>jid_suroviny</code>, <code>jid_dny</code>, <code>jid_kandidati</code>, <code>jid_hlasy</code>, <code>jid_nakup</code>, <code>jid_doma</code> v Supabase Rozcestníku, chráněné <code>je_clen()</code></li>
-          <li>Kdo je doma, čte z tabulek Plánovače (<code>plan_volno</code>, <code>plan_svatky</code>) podle stejných pravidel – služební cesta Jany ubere porci, prázdniny Lukáše přidají oběd</li>
+          <li>Kdo je doma, čte z tabulek Plánovače (<code>plan_volno</code>, <code>plan_svatky</code>) podle stejných pravidel – služební cesta ubere porci, prázdniny přidají oběd</li>
           <li>Trigger na serveru zapíše hlas vždy za přihlášeného</li>
           <li>Výchozí recepty jsou v <code>recepty-vychozi.json</code>, z něj se generuje SQL i ukázka <code>?demo</code></li>
         </ul>
@@ -907,7 +876,7 @@
         <a href="https://github.com/jakubpechoucek-glitch/health-dashboard">Kód a README (soukromé repo)</a>
       </div>
     </header>
-    <p class="what">Osobní časová osa zdraví jen pro mě: data z hodinek Garmin, krevní rozbory, lékařská vyšetření a výsledek genetické analýzy na jednom místě. Běží na Renderu (Frankfurt) za přihlášením Googlem a dostane se do něj jen vlastník. Projekt je teprve rozjetý, zatím je hotový základ (API, databáze a jednoduchá časová osa).</p>
+    <p class="what">Osobní časová osa zdraví jen pro mě: data z hodinek, laboratorní výsledky a lékařské zprávy na jednom místě. Běží na Renderu (Frankfurt) za přihlášením Googlem a dostane se do něj jen vlastník. Projekt je teprve rozjetý, zatím je hotový základ (API, databáze a jednoduchá časová osa).</p>
     <ul class="stack"><li>Python + FastAPI</li><li>SQLite</li><li>Garmin Personal API</li><li>Supabase Auth (Google)</li><li>Render</li><li>pytest</li><li>gitleaks</li></ul>
     <div class="cols">
       <div>
@@ -915,7 +884,7 @@
         <ul>
           <li>Příjem denních souhrnů z Garminu přes webhook (kroky, klidový tep, spánek, stres); opakovaná doručení téhož dne přepíšou původní hodnotu</li>
           <li>Krevní rozbory s referenčním rozsahem a příznakem „mimo rozsah“</li>
-          <li>Události na časové ose: vyšetření (kolonoskopie), výsledek genetiky, změna léků</li>
+          <li>Události na časové ose: vyšetření a změny, které si vlastník zapíše</li>
           <li>Společná časová osa událostí a rozborů; metriky z Garminu přes samostatný endpoint</li>
           <li>Plánováno: grafy s událostmi na ose, import rozborů z PDF, slovník analytů, šifrované zálohy</li>
         </ul>
@@ -931,7 +900,7 @@
         </ul>
       </div>
     </div>
-    <p class="tip"><strong>Tip:</strong> u citlivých dat začni otázkou „kde budou ležet“, ne „co z nich vykreslím“. Zdravotní a genetická data se po úniku nedají vzít zpět, proto lokálně, šifrované zálohy a testy jen s vymyšlenými daty.</p>
+    <p class="tip"><strong>Tip:</strong> u citlivých dat začni otázkou „kde budou ležet“, ne „co z nich vykreslím“. Zdravotní data se po úniku nedají vzít zpět, proto lokálně, šifrované zálohy a testy jen s vymyšlenými daty.</p>
   </article>
 
   <article class="project" id="rozcestnik" style="--c:var(--c-roz)">
@@ -939,18 +908,21 @@
       <h3>Rozcestník</h3>
       <div class="links">
         <a href="../">Web</a>
+        <a href="../?demo">Ukázka s demo daty</a>
         <a href="https://github.com/jakubpechoucek-glitch/rozcestnik">Kód</a>
       </div>
     </header>
     <p class="what">Tahle stránka a úvodní rozcestí: odkazy na všechny projekty, backlog nápadů a společné přihlášení rodiny.</p>
-    <ul class="stack"><li>HTML/CSS</li><li>Inline SVG</li><li>Supabase Auth</li><li>GitHub Pages</li></ul>
+    <ul class="stack"><li>HTML/CSS</li><li>Vanilla JS</li><li>Supabase (Postgres + Auth)</li><li>GitHub Pages</li></ul>
     <div class="cols">
       <div>
         <h4>Co umí</h4>
         <ul>
-          <li>Dlaždice s vlastní SVG grafikou podle obsahu projektu, světlý i tmavý režim</li>
-          <li>Jedno přihlášení (e-mail nebo Google) pro všechny chráněné weby</li>
-          <li>Backlog nápadů s přidáváním a odškrtáváním</li>
+          <li>Kompaktní dlaždice ve čtyřech sekcích: na mobilu dva sloupce jen s názvem, na iPadu tři, na počítači čtyři; světlý i tmavý režim</li>
+          <li>Nahoře čtyři naposledy otevřené aplikace</li>
+          <li>Hledání i podle běžných slov (auto, jídlo, škola) a podle názvu sekce; klávesa <code>/</code> skočí do hledání, Enter otevře první výsledek</li>
+          <li>Jedno přihlášení (Google nebo e-mail) pro všechny chráněné weby, schované pod malým tlačítkem v horní liště</li>
+          <li>Backlog nápadů s přidáváním a odškrtáváním, společný pro rodinu a stejný na všech zařízeních; přímý odkaz <code>#napady</code></li>
           <li>Stránka <strong>Přístupy rodiny</strong> jen pro správce: které projekty se používají, kdo co a kdy otevřel (počet otevření nebo počet dní s aspoň jedním otevřením), kdo se dlouho neukázal; v režimu <code>?demo</code> na smyšlených datech</li>
         </ul>
       </div>
@@ -959,7 +931,11 @@
         <ul>
           <li>Všechny weby běží na <code>jakubpechoucek-glitch.github.io</code>, sdílí tedy jeden origin a jedno uložené přihlášení</li>
           <li>Chráněný web načte <code>/rozcestnik/auth.js</code> a zavolá <code>RodinaAuth.vyzadujPrihlaseni()</code></li>
-          <li>Členství ověřuje databáze (tabulka členů), ne stránka</li>
+          <li>Členství ověřuje databáze (tabulka členů), ne stránka. Když databáze neodpovídá, stránka to napíše a nabídne nový pokus</li>
+          <li>Soubory: <code>index.html</code> (dlaždice, hledání, účet, nápady), <code>auth.js</code> (společné přihlášení a záznam přístupů), <code>ikona.svg</code> a <code>ikona-180.png</code> (ikona na plochu telefonu)</li>
+          <li>Nová aplikace = zkopírovat jednu dlaždici v <code>index.html</code>; <code>data-chraneno</code> znamená přihlášení, <code>data-hledej</code> přidá slova pro hledání</li>
+          <li>Nápady jsou v tabulce <code>roz_napady</code>, čtou a upravují je jen přihlášení členové rodiny (Row Level Security)</li>
+          <li>Naposledy otevřené aplikace si pamatuje jen daný prohlížeč</li>
           <li>Přístupy se zapisují do tabulky <code>pristupy</code> (kdo, co, kdy, mobil nebo počítač): kliknutí na dlaždici z <code>index.html</code> vstup do chráněné aplikace a návrat do už otevřené aplikace (nejvýš jednou denně) ze společného <code>auth.js</code>, takže se přidávají samy u každého nového projektu</li>
           <li>Zapisovat smí člen jen za sebe, číst jen správce (příznak <code>spravce</code> v tabulce členů, pravidla Row Level Security); záznamy se po roce mažou. Zápis běží na pozadí a při chybě nic nerozbije</li>
           <li>Stránka <code>admin/index.html</code> počítá „otevření“ z kliknutí a přímých vstupů bez dvojího započtení a kreslí grafy čistým SVG bez knihoven</li>

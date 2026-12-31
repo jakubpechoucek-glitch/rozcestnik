@@ -9,9 +9,11 @@
 - Ikona pro uložení na plochu, větší tlačítka, režim `?demo`.
 - Stavební deník je z Rozcestníku i dokumentace vyřazený.
 - Dokumentace projektů: sbalené karty, hledání v celém textu, „Rozbalit vše“, odkazy `#karta` a `?q=slovo`. Na mobilu 3 obrazovky místo 36.
+- Blížící se termíny: jeden řádek pod hledáním, klepnutím se rozbalí seznam. Pravidla a rozhodnutí v `docs/TERMINY.md`, dotaz v `supabase/terminy.sql`, výpočty v `terminy.js`.
 
 ## Zbývá
-- Dlaždice s tím, co hoří (STK, konec platnosti dokladu…). Nejdřív ověřit data v aplikacích.
+- Zapsat do Car-logu připomínky (STK, povinné ručení, dálniční známka, servis), aby se v termínech ukázaly.
+- Při změně pravidel v Bytech, Osobních dokladech nebo Car-logu upravit i databázovou funkci `roz_terminy`.
 
 ## Datový model
 `roz_napady`: `id`, `text` (1–500 znaků), `druh`, `hotovo`, `vytvoreno`, `puvodni_id` (id ze starého úložiště v prohlížeči, brání dvojímu převodu).

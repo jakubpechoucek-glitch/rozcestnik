@@ -1007,7 +1007,7 @@
     <p class="tip"><strong>Tip:</strong> u citlivých dat začni otázkou „kde budou ležet“, ne „co z nich vykreslím“. Zdravotní data se po úniku nedají vzít zpět, proto lokálně, šifrované zálohy a testy jen s vymyšlenými daty.</p>
   </article>
 
-  <article class="project" id="rozcestnik" data-hledej="přihlášení účet nápady backlog" style="--c:var(--c-roz)">
+  <article class="project" id="rozcestnik" data-hledej="přihlášení účet nápady backlog termíny připomínky hlídání" style="--c:var(--c-roz)">
     <header>
       <h3>Rozcestník</h3>
       <div class="links">
@@ -1023,6 +1023,7 @@
         <h4>Co umí</h4>
         <ul>
           <li>Kompaktní dlaždice ve čtyřech sekcích: na mobilu dva sloupce jen s názvem, na iPadu tři, na počítači čtyři; světlý i tmavý režim</li>
+          <li>Pod hledáním řádek s blížícími se termíny z Bytů, Osobních dokladů a Car-logu (konec nájmu, zvýšení nájmu, fixace, doklady, STK a pojištění). Klepnutí rozbalí celý seznam, každý termín vede rovnou na své místo v aplikaci; když nic nehoří, řekne to a ukáže nejbližší další</li>
           <li>Nahoře čtyři naposledy otevřené aplikace</li>
           <li>Hledání i podle běžných slov (auto, jídlo, škola) a podle názvu sekce; klávesa <code>/</code> skočí do hledání, Enter otevře první výsledek</li>
           <li>Jedno přihlášení (Google nebo e-mail) pro všechny chráněné weby, schované pod malým tlačítkem v horní liště</li>
@@ -1037,9 +1038,10 @@
           <li>Všechny weby běží na <code>jakubpechoucek-glitch.github.io</code>, sdílí tedy jeden origin a jedno uložené přihlášení</li>
           <li>Chráněný web načte <code>/rozcestnik/auth.js</code> a zavolá <code>RodinaAuth.vyzadujPrihlaseni()</code></li>
           <li>Členství ověřuje databáze (tabulka členů), ne stránka. Když databáze neodpovídá, stránka to napíše a nabídne nový pokus</li>
-          <li>Soubory: <code>index.html</code> (dlaždice, hledání, účet, nápady), <code>auth.js</code> (společné přihlášení a záznam přístupů), <code>ikona.svg</code> a <code>ikona-180.png</code> (ikona na plochu telefonu)</li>
+          <li>Soubory: <code>index.html</code> (dlaždice, hledání, účet, termíny, nápady), <code>auth.js</code> (společné přihlášení a záznam přístupů), <code>terminy.js</code> (naléhavost, texty a odkazy termínů), <code>supabase/terminy.sql</code> (dotaz na termíny), <code>ikona.svg</code> a <code>ikona-180.png</code> (ikona na plochu telefonu)</li>
           <li>Nová aplikace = zkopírovat jednu dlaždici v <code>index.html</code>; <code>data-chraneno</code> znamená přihlášení, <code>data-hledej</code> přidá slova pro hledání</li>
           <li>Nápady jsou v tabulce <code>roz_napady</code>, čtou a upravují je jen přihlášení členové rodiny (Row Level Security)</li>
+          <li>Termíny skládá databáze funkcí <code>roz_terminy</code> přímo z tabulek aplikací, nikam se nekopírují: jakmile se věc vyřeší v aplikaci, termín zmizí sám. Funkce běží s právy přihlášeného, takže platí stejná Row Level Security, a nevrací jména nájemníků, částky ani čísla dokladů</li>
           <li>Naposledy otevřené aplikace si pamatuje jen daný prohlížeč</li>
           <li>Dokumentace je jediný soubor <code>dokumentace/index.html</code>. Sbalování i hledání si skript přidá ke každé kartě sám; bez JavaScriptu zůstane vše rozbalené</li>
           <li>Přístupy se zapisují do tabulky <code>pristupy</code> (kdo, co, kdy, mobil nebo počítač): kliknutí na dlaždici z <code>index.html</code> vstup do chráněné aplikace a návrat do už otevřené aplikace (nejvýš jednou denně) ze společného <code>auth.js</code>, takže se přidávají samy u každého nového projektu</li>

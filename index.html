@@ -54,7 +54,7 @@
   .hledani input:focus ~ kbd, .hledani input:not(:placeholder-shown) ~ kbd { display: none; }
   @media not all and (hover: hover) and (pointer: fine) { .hledani kbd { display: none; } }
   .nic { color: var(--muted); }
-  body.hleda #naposledy, body.hleda .napady { display: none; }
+  body.hleda #naposledy, body.hleda .napady, body.hleda #terminy { display: none; }
 
   /* --- Účet: malé tlačítko, podrobnosti až po klepnutí. Stav drží body[data-ucet]: ceka, ven, uvnitr, chyba --- */
   .menu { position: relative; }
@@ -102,6 +102,39 @@
     margin: 0 0 10px; display: flex; align-items: center; gap: 12px;
   }
   section > h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  /* --- Blížící se termíny: jeden řádek stálé výšky, ať stránka při načtení neposkočí --- */
+  body[data-ucet="ven"] #terminy, body[data-ucet="chyba"] #terminy { display: none; }
+  #terminy { border: 1px solid var(--line); border-radius: 14px; background: var(--tile); overflow: hidden; }
+  #terminy :focus-visible { outline-offset: -3px; border-radius: 12px; }
+  .t-radek { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 6px 16px; border: 0; background: none; color: var(--text); text-align: left; text-decoration: none; }
+  .t-radek .ik { width: 24px; flex: none; text-align: center; font-size: 1.15rem; line-height: 1; }
+  .t-radek .tx { flex: 1; min-width: 0; font-size: .95rem; line-height: 1.3; }
+  .t-radek b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .t-radek small { display: block; font-size: .8rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .st { flex: none; font: 600 .78rem/1 Inter, sans-serif; padding: 6px 10px; border-radius: 999px; white-space: nowrap; background: var(--ico-svetla); color: var(--text); }
+  .st.hori { background: #b3261e; color: #fff; }
+  .st.resit { background: #fbecc9; color: #7a4d00; }
+  .t-dalsi { flex: none; font-size: .85rem; font-weight: 600; color: var(--muted); }
+  .sipka { flex: none; width: 8px; height: 8px; margin: 0 4px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  .otevrene .sipka { transform: translateY(2px) rotate(225deg); }
+  .t-pas { display: flex; }
+  .t-pas .t-radek { flex: 1 1 0; width: auto; min-width: 0; }
+  .t-pas .t-radek + .t-radek { border-left: 1px solid var(--line); }
+  .t-pas .t-vse { flex: none; font-size: .85rem; font-weight: 600; color: var(--muted); }
+  #terminy.pas:not(.otevrene) .t-hlava, #terminy.otevrene .t-pas { display: none; }
+  @media (max-width: 1000px) { .t-pas a:nth-child(3), .t-pas[data-pocet="2"] .t-vse { display: none; } }
+  @media (min-width: 1001px) { .t-pas[data-pocet="2"] .t-vse, .t-pas[data-pocet="3"] .t-vse { display: none; } }
+  .t-pas[data-pocet="1"] .t-vse { display: none; }
+  #terminy ul { list-style: none; margin: 0; padding: 0; }
+  #terminy li { border-top: 1px solid var(--line); }
+  @media (hover: hover) { #terminy a:hover, #terminy button:not(:disabled):hover { background: var(--ico-svetla); } }
+  @media (max-width: 700px) {
+    .t-radek { min-height: 48px; padding: 6px 12px; }
+    .t-pas, #terminy:not(.otevrene) .t-pas { display: none; }
+    #terminy.pas:not(.otevrene) .t-hlava { display: flex; }
+  }
+  @media (max-height: 480px) { #terminy { margin-bottom: 14px; } .t-radek { min-height: 44px; padding-top: 3px; padding-bottom: 3px; } }   /* mobil naležato */
 
   /* --- Naposledy otevřené --- */
   body[data-ucet="ven"] #naposledy { display: none; }
@@ -252,6 +285,12 @@
     </details>
   </header>
   <p class="nic" id="nic" role="status" hidden></p>
+
+  <section id="terminy" aria-label="Blížící se termíny">
+    <button type="button" class="t-radek t-hlava" disabled><span class="ik" aria-hidden="true">⏳</span><span class="tx"><b>Načítám termíny…</b></span></button>
+    <div class="t-pas"></div>
+    <ul id="terminy-seznam" hidden></ul>
+  </section>
 
   <section id="naposledy" hidden>
     <h2>Naposledy otevřené</h2>
@@ -509,6 +548,7 @@
         document.getElementById("demo").hidden = false;
         ucet("uvnitr", `<p><strong>Alex Demo</strong></p><p class="msg">Ukázka se smyšlenými daty.</p><a class="radek" href="./">Ukončit ukázku</a>`);
         window.Napady.start();
+        window.Terminy.start();
         return;
       }
       if (!A.nastaveno) return ucet("chyba", `<p class="msg err">Přihlášení není nastavené (chybí připojení k Supabase v auth.js).</p>`, true);
@@ -539,6 +579,7 @@
       naKlik("odhl", A.odhlasit);
       naKlik("zmena", () => noveHeslo(true));
       window.Napady.start(A.client);
+      window.Terminy.start(A.client);
       // Odkaz na přehled přístupů vidí jen správce (oprávnění se ověřuje v databázi).
       A.client.rpc("je_spravce").then(({ data }) => {
         const zmena = box.querySelector("#zmena");
@@ -580,6 +621,106 @@
     document.addEventListener("auxclick", zapis);
 
     window.addEventListener("DOMContentLoaded", () => vykresli());
+  })();
+</script>
+<script src="terminy.js?v=1"></script>
+<script>
+  // ---------------------------------------------------------- blížící se termíny
+  // Seznam připraví databáze (funkce roz_terminy). Termín zmizí sám, jakmile se věc vyřeší v aplikaci.
+  window.Terminy = (function () {
+    const V = window.TerminyVypocty;
+    const sekce = document.getElementById("terminy"), hlava = sekce.querySelector(".t-hlava"), pas = sekce.querySelector(".t-pas"), seznam = document.getElementById("terminy-seznam");
+    let db = null, bezi = false, poradi = 0, nacteno = 0, stav = null, otevreno = false;
+
+    function ukazka() {   // režim ?demo: smyšlené termíny kolem dneška
+      const za = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return V.dnesISO(d); };
+      return [
+        { druh: "konec", id: "a", koho: "Byt A", datum: za(3), resit_od: za(-117) },
+        { druh: "pripominka", id: "b", nazev: "STK", koho: "Auto 1", datum: za(12), resit_od: za(-18) },
+        { druh: "doklad", id: "c", nazev: "Cestovní pas", koho: "Alex", datum: za(280), resit_od: za(-20) },
+        { druh: "dolozka", id: "d", koho: "Byt B", datum: za(130), resit_od: za(100) },
+      ];
+    }
+    async function dotaz() {
+      if (DEMO) return ukazka();
+      const { data, error } = await db.rpc("roz_terminy", { p_dnes: V.dnesISO() });
+      if (error) throw error;
+      return data;
+    }
+
+    const prvek = (tag, trida, text) => { const e = document.createElement(tag); if (trida) e.className = trida; if (text) e.textContent = text; return e; };
+    const ikona = (z) => { const i = prvek("span", "ik", z); i.setAttribute("aria-hidden", "true"); return i; };
+    const sipka = () => { const s = prvek("span", "sipka"); s.setAttribute("aria-hidden", "true"); return s; };
+    function text(hlavni, pod) {
+      const t = prvek("span", "tx");
+      t.append(prvek("b", "", hlavni));
+      if (pod) t.append(prvek("small", "", pod));
+      return t;
+    }
+    function odkaz(p, sDatem) {
+      const a = prvek("a", "t-radek");
+      a.href = p.odkaz;
+      a.append(ikona(p.ikona), text(p.nazev, [p.koho, sDatem && p.datum].filter(Boolean).join(" · ")), prvek("span", "st " + p.stav, p.stitek));
+      return a;
+    }
+
+    function vykresli() {
+      const { vse, kResi, hori, dalsi } = stav, prvni = kResi[0];
+      if (!vse.length) otevreno = false;
+      sekce.classList.toggle("pas", kResi.length > 0);
+      sekce.classList.toggle("otevrene", otevreno);
+      hlava.disabled = !vse.length;
+      hlava.setAttribute("aria-expanded", otevreno);
+      hlava.setAttribute("aria-controls", "terminy-seznam");
+      if (otevreno) hlava.replaceChildren(text("Termíny"), ...(kResi.length ? [prvek("span", "st " + (hori ? "hori" : "resit"), hori ? `${hori} hoří` : `${kResi.length} k řešení`)] : []), sipka());
+      else if (prvni) hlava.replaceChildren(ikona(prvni.ikona), text(prvni.nazev, prvni.koho), prvek("span", "st " + prvni.stav, prvni.stitek), ...(kResi.length > 1 ? [prvek("span", "t-dalsi", "+" + (kResi.length - 1))] : []), sipka());
+      else hlava.replaceChildren(ikona("✓"), text("Nic nehoří", dalsi && (dalsi.stav === "doplnit" ? `${dalsi.koho}: doplnit STK a pojištění` : `Další: ${dalsi.nazev}, ${dalsi.stitek}`)), ...(vse.length ? [sipka()] : []));
+
+      const vsechny = prvek("button", "t-radek t-vse", `Všechny (${vse.length})`);
+      vsechny.type = "button";
+      vsechny.setAttribute("aria-expanded", "false");
+      vsechny.append(sipka());
+      vsechny.addEventListener("click", prepni);
+      pas.dataset.pocet = vse.length;
+      pas.replaceChildren(...vse.slice(0, 3).map((p) => odkaz(p)), vsechny);
+      seznam.hidden = !otevreno;
+      seznam.replaceChildren(...vse.map((p) => { const li = document.createElement("li"); li.append(odkaz(p, true)); return li; }));
+    }
+    function prepni() {
+      if (!stav) { hlava.disabled = true; return nacti(); }   // po chybě slouží řádek jako „Zkusit znovu“
+      otevreno = !otevreno;
+      vykresli();
+      (hlava.offsetHeight ? hlava : pas.querySelector(".t-vse")).focus({ preventScroll: true });
+    }
+    hlava.addEventListener("click", prepni);
+
+    async function nacti() {
+      const moje = ++poradi;
+      try {
+        const radky = await dotaz();
+        if (moje !== poradi) return;
+        stav = V.priprav(radky, V.dnesISO(), DEMO);
+        nacteno = Date.now();
+        vykresli();
+      } catch (e) {
+        if (moje !== poradi) return;
+        console.error("Termíny se nepodařilo načíst", e);
+        // Radši přiznat chybu než nechat starý nebo prázdný seznam, který by vypadal jako „nic nehoří“.
+        stav = null; otevreno = false;
+        sekce.classList.remove("pas", "otevrene");
+        seznam.hidden = true;
+        hlava.disabled = false;
+        hlava.removeAttribute("aria-expanded");
+        hlava.replaceChildren(ikona("⚠️"), text("Termíny se nepodařilo načíst"), prvek("span", "st", "Zkusit znovu"));
+      }
+    }
+    // Po návratu z aplikace (nebo druhý den z ikony na ploše) načíst znovu, ať je seznam aktuální.
+    const obnov = () => { if (bezi && document.visibilityState === "visible" && Date.now() - nacteno > 60000) nacti(); };
+    document.addEventListener("visibilitychange", obnov);
+    window.addEventListener("pageshow", (e) => { if (e.persisted && bezi) nacti(); });
+
+    function start(klient) { if (bezi) return; bezi = true; db = klient; nacti(); }
+    return { start };
   })();
 </script>
 <script>

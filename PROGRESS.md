@@ -8,9 +8,9 @@
 - Přístupy rodiny: doplněný Car-log, sloučené Směnné kurzy, přepínač Otevření/Dny ukazuje výběr.
 - Ikona pro uložení na plochu, větší tlačítka, režim `?demo`.
 - Stavební deník je z Rozcestníku i dokumentace vyřazený.
+- Dokumentace projektů: sbalené karty, hledání v celém textu, „Rozbalit vše“, odkazy `#karta` a `?q=slovo`. Na mobilu 3 obrazovky místo 36.
 
 ## Zbývá
-- Dokumentace projektů: hledání a sbalené karty (na mobilu je stránka velmi dlouhá).
 - Dlaždice s tím, co hoří (STK, konec platnosti dokladu…). Nejdřív ověřit data v aplikacích.
 
 ## Datový model

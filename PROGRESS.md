@@ -11,7 +11,7 @@
 - Dokumentace projektů: sbalené karty, hledání v celém textu, „Rozbalit vše“, odkazy `#karta` a `?q=slovo`. Na mobilu 3 obrazovky místo 36.
 
 ## Zbývá
-- Dlaždice s tím, co hoří (STK, konec platnosti dokladu…). Nejdřív ověřit data v aplikacích.
+- Blížící se termíny: návrh a otázky k rozhodnutí jsou v `docs/TERMINY.md`, zatím nepostaveno.
 
 ## Datový model
 `roz_napady`: `id`, `text` (1–500 znaků), `druh`, `hotovo`, `vytvoreno`, `puvodni_id` (id ze starého úložiště v prohlížeči, brání dvojímu převodu).

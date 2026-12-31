@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dokumentace projektů</title>
 <meta name="description" content="Jak jsou postavené moje projekty z Rozcestníku – technologie, data, hosting a tipy pro inspiraci.">
+<link rel="icon" href="../ikona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../ikona-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -906,18 +908,21 @@
       <h3>Rozcestník</h3>
       <div class="links">
         <a href="../">Web</a>
+        <a href="../?demo">Ukázka s demo daty</a>
         <a href="https://github.com/jakubpechoucek-glitch/rozcestnik">Kód</a>
       </div>
     </header>
     <p class="what">Tahle stránka a úvodní rozcestí: odkazy na všechny projekty, backlog nápadů a společné přihlášení rodiny.</p>
-    <ul class="stack"><li>HTML/CSS</li><li>Inline SVG</li><li>Supabase Auth</li><li>GitHub Pages</li></ul>
+    <ul class="stack"><li>HTML/CSS</li><li>Vanilla JS</li><li>Supabase (Postgres + Auth)</li><li>GitHub Pages</li></ul>
     <div class="cols">
       <div>
         <h4>Co umí</h4>
         <ul>
-          <li>Dlaždice s vlastní SVG grafikou podle obsahu projektu, světlý i tmavý režim</li>
-          <li>Jedno přihlášení (e-mail nebo Google) pro všechny chráněné weby</li>
-          <li>Backlog nápadů s přidáváním a odškrtáváním</li>
+          <li>Kompaktní dlaždice ve čtyřech sekcích: na mobilu dva sloupce jen s názvem, na iPadu tři, na počítači čtyři; světlý i tmavý režim</li>
+          <li>Nahoře čtyři naposledy otevřené aplikace</li>
+          <li>Hledání i podle běžných slov (auto, jídlo, škola) a podle názvu sekce; klávesa <code>/</code> skočí do hledání, Enter otevře první výsledek</li>
+          <li>Jedno přihlášení (Google nebo e-mail) pro všechny chráněné weby, schované pod malým tlačítkem v horní liště</li>
+          <li>Backlog nápadů s přidáváním a odškrtáváním, společný pro rodinu a stejný na všech zařízeních; přímý odkaz <code>#napady</code></li>
           <li>Stránka <strong>Přístupy rodiny</strong> jen pro správce: které projekty se používají, kdo co a kdy otevřel (počet otevření nebo počet dní s aspoň jedním otevřením), kdo se dlouho neukázal; v režimu <code>?demo</code> na smyšlených datech</li>
         </ul>
       </div>
@@ -926,7 +931,11 @@
         <ul>
           <li>Všechny weby běží na <code>jakubpechoucek-glitch.github.io</code>, sdílí tedy jeden origin a jedno uložené přihlášení</li>
           <li>Chráněný web načte <code>/rozcestnik/auth.js</code> a zavolá <code>RodinaAuth.vyzadujPrihlaseni()</code></li>
-          <li>Členství ověřuje databáze (tabulka členů), ne stránka</li>
+          <li>Členství ověřuje databáze (tabulka členů), ne stránka. Když databáze neodpovídá, stránka to napíše a nabídne nový pokus</li>
+          <li>Soubory: <code>index.html</code> (dlaždice, hledání, účet, nápady), <code>auth.js</code> (společné přihlášení a záznam přístupů), <code>ikona.svg</code> a <code>ikona-180.png</code> (ikona na plochu telefonu)</li>
+          <li>Nová aplikace = zkopírovat jednu dlaždici v <code>index.html</code>; <code>data-chraneno</code> znamená přihlášení, <code>data-hledej</code> přidá slova pro hledání</li>
+          <li>Nápady jsou v tabulce <code>roz_napady</code>, čtou a upravují je jen přihlášení členové rodiny (Row Level Security)</li>
+          <li>Naposledy otevřené aplikace si pamatuje jen daný prohlížeč</li>
           <li>Přístupy se zapisují do tabulky <code>pristupy</code> (kdo, co, kdy, mobil nebo počítač): kliknutí na dlaždici z <code>index.html</code> vstup do chráněné aplikace a návrat do už otevřené aplikace (nejvýš jednou denně) ze společného <code>auth.js</code>, takže se přidávají samy u každého nového projektu</li>
           <li>Zapisovat smí člen jen za sebe, číst jen správce (příznak <code>spravce</code> v tabulce členů, pravidla Row Level Security); záznamy se po roce mažou. Zápis běží na pozadí a při chybě nic nerozbije</li>
           <li>Stránka <code>admin/index.html</code> počítá „otevření“ z kliknutí a přímých vstupů bez dvojího započtení a kreslí grafy čistým SVG bez knihoven</li>

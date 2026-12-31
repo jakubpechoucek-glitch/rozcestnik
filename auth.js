@@ -26,14 +26,19 @@
       })
     : null;
 
-  // { session, clen, jmeno, email } – clen = je e-mail v tabulce clenove
+  // { session, clen, jmeno, email, nedostupne } – clen = je e-mail v tabulce clenove
+  // nedostupne = databáze neodpověděla (výpadek, bez internetu), takže o členství nic nevíme.
+  // Nesmí se to zaměnit s „není člen rodiny“. Po první chybě se to jednou zkusí znovu.
   async function stav() {
     if (!client) return { session: null, clen: false };
-    const { data } = await client.auth.getSession();
+    const { data, error } = await client.auth.getSession();
     const session = data.session;
-    if (!session) return { session: null, clen: false };
-    const [c, j] = await Promise.all([client.rpc("je_clen"), client.rpc("moje_jmeno")]);
-    return { session, clen: c.data === true, jmeno: j.data || session.user.email, email: session.user.email };
+    if (!session) return { session: null, clen: false, nedostupne: Boolean(error && error.name === "AuthRetryableFetchError") };
+    const dotaz = () => Promise.all([client.rpc("je_clen"), client.rpc("moje_jmeno")]);
+    let [c, j] = await dotaz();
+    if (c.error) { await new Promise((ok) => setTimeout(ok, 1200)); [c, j] = await dotaz(); }
+    if (c.error) console.error("Ověření člena rodiny selhalo:", c.error.message || c.error);
+    return { session, clen: c.data === true, nedostupne: Boolean(c.error), jmeno: j.data || session.user.email, email: session.user.email };
   }
 
   async function prihlasit(email, heslo) {
@@ -94,14 +99,24 @@
     try { return window.matchMedia("(max-width: 820px)").matches ? "mobil" : "pocitac"; } catch (e) { return "neznamo"; }
   }
 
+  // Naposledy otevřené aplikace pro zkratky na Rozcestníku. Zůstává to jen v tomto prohlížeči.
+  function zapamatuj(projekt) {
+    try {
+      const n = JSON.parse(localStorage.getItem("naposledy") || "{}") || {};
+      n[projekt] = Date.now();
+      localStorage.setItem("naposledy", JSON.stringify(n));
+    } catch (e) {}
+  }
+
   // zdroj: "dlazdice" (kliknutí na Rozcestníku), "aplikace" (vstup do chráněné aplikace)
   // nebo "navrat" (návrat do už otevřené aplikace v jiný den).
   function zapisPristup(projekt, zdroj, token) {
     try {
-      const jwt = token || tokenCache;
-      if (!nastaveno || !jwt) return;
       if (new URLSearchParams(location.search).has("demo")) return;      // ukázky se nepočítají
       if (!/^[a-z0-9_-]{1,60}$/.test(projekt) || projekt === "rozcestnik") return;
+      zapamatuj(projekt);
+      const jwt = token || tokenCache;
+      if (!nastaveno || !jwt) return;
       fetch(SUPABASE_URL + "/rest/v1/pristupy", {
         method: "POST",
         keepalive: true,                                                  // dokončí se i při přechodu na jinou stránku
@@ -174,6 +189,12 @@
       return null;
     }
     const s = await stav();
+    if (s.nedostupne) {
+      hlaska("Databáze teď neodpovídá", "Přihlášení se nepodařilo ověřit. Zkontroluj internet a zkus to za chvíli znovu.",
+        `<button onclick="location.reload()" style="font:inherit;min-height:44px;padding:8px 20px;border-radius:999px;border:0;background:#1c1c1e;color:#fff;cursor:pointer">Zkusit znovu</button>
+         <a href="${LOGIN_URL}" style="color:inherit;margin-left:12px">Na Rozcestník</a>`);
+      return null;
+    }
     if (!s.session) {
       location.replace(LOGIN_URL + "?next=" + encodeURIComponent(location.href));
       return null;

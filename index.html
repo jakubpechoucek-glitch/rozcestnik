@@ -4,556 +4,402 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rozcestník</title>
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikona-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f4f2ee;
-    --text: #1c1c1e;
-    --muted: #66656b;
-    --line: #dedad2;
-    --tile: #ffffff;
-
-    /* barvy jednotlivých dlaždic */
-    --plan-bg: #17325c;  --plan-ink: #dce8ff;  --plan-grid: rgba(220,232,255,.09);
-    --home-bg: #fdf1e6;  --home-ink: #7a3e12;  --home-accent: #e07a2e;
-    --bond-bg: #ffffff;  --bond-ink: #12324a;  --bond-accent: #1f7a5c;
-    --fx-bg: #0f1a17;    --fx-ink: #d8f3e7;    --fx-accent: #3ddc97;  --fx-down: #ff7a6b;
-    --pod-from: #ff9a5a; --pod-to: #c2416b;    --pod-ink: #fff7f0;
-    --uni-bg: #4a1626;   --uni-ink: #fbeaf0;   --uni-gold: #f2c45a;   --uni-ok: #7fd6a8;  --uni-no: #ff8f8f;
-    --math-bg: #26245c;  --math-ink: #ecebff;  --math-gold: #f2b45a;  --math-ok: #7fd6a8;
-    --byty-bg: #1f2a37;  --byty-ink: #eef2f7;  --byty-lit: #f4c069;
-    --fin-bg: #163d32;   --fin-ink: #e6f4ee;   --fin-accent: #f2c45a;
-    --akc-bg: #10223a;   --akc-ink: #e4eefb;   --akc-accent: #5ee3a1;
-    --plnv-bg: #0e4a4c;  --plnv-ink: #e3f6f4;  --plnv-sun: #ffb347;
-    --travel-bg: #143746; --travel-ink: #e5f8f3; --travel-accent: #94e9dd;
-    --jid-bg: #5a2a17;   --jid-ink: #fdeee3;   --jid-accent: #ffc56b;  --jid-leaf: #8fd694;
-    --knihy-bg: #f7e8c9; --knihy-ink: #4a2f14; --knihy-accent: #b07d2b;
-    --zdr-bg: #e6f4ee;   --zdr-ink: #0f3d2e;   --zdr-accent: #e5484d;
-    --auto-bg: #1c2b35;  --auto-ink: #e9eef1;  --auto-accent: #ffc928;
-    --dok-bg: #1f2f5c;   --dok-ink: #e8ecfa;   --dok-accent: #ffc47a;
-    --error: #b3261e;
+    color-scheme: light dark;
+    --bg: #f4f2ee; --text: #1c1c1e; --muted: #66656b; --line: #dedad2; --tile: #ffffff; --error: #b3261e;
+    --ico-svetla: rgba(0,0,0,.07);
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #121214; --text: #ececef; --muted: #9b9aa2; --line: #2b2b30; --tile: #1c1c20;
-      --home-bg: #2b1d12;  --home-ink: #ffd2ad;
-      --bond-bg: #16212b;  --bond-ink: #d6e8f5; --bond-accent: #4cc79a;
-      --zdr-bg: #13271f;   --zdr-ink: #d3f0e3;  --zdr-accent: #ff6b70;
-      --knihy-bg: #2e2412; --knihy-ink: #f3e2b8;
-      --error: #ff8a80;
+    :root {
+      --bg: #121214; --text: #ececef; --muted: #9b9aa2; --line: #2b2b30; --tile: #1c1c20; --error: #ff8a80;
+      --ico-svetla: rgba(255,255,255,.1);
     }
-  }
-  :root[data-theme="dark"] {
-    --bg: #121214; --text: #ececef; --muted: #9b9aa2; --line: #2b2b30; --tile: #1c1c20;
-    --home-bg: #2b1d12;  --home-ink: #ffd2ad;
-    --bond-bg: #16212b;  --bond-ink: #d6e8f5; --bond-accent: #4cc79a;
-    --knihy-bg: #2e2412; --knihy-ink: #f3e2b8;
-    --error: #ff8a80;
   }
 
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
+    margin: 0; background: var(--bg); color: var(--text);
     font: 16px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
-  main { max-width: 1120px; margin: 0 auto; padding: 56px 16px 64px; }
-  header h1 {
-    font: 600 clamp(2.2rem, 5vw, 3.2rem)/1.05 Fraunces, Georgia, serif;
-    letter-spacing: -0.02em;
-    margin: 0 0 8px;
-  }
-  header {
-    display: flex; justify-content: space-between; align-items: flex-start;
-    gap: 24px; flex-wrap: wrap; margin-bottom: 40px;
-  }
-  header p { color: var(--muted); margin: 0; max-width: 46ch; }
+  main { max-width: 1280px; margin: 0 auto; padding: 20px 20px 40px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 
-  /* --- Přihlášení (společné pro všechny weby, viz auth.js) --- */
-  .ucet {
-    width: 320px; max-width: 100%;
-    padding: 16px; border-radius: 16px;
-    background: var(--tile); border: 1px solid var(--line);
-    font-size: 0.9rem;
+  /* --- Horní lišta: název, hledání, účet --- */
+  .lista { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 20px; margin-bottom: 22px; }
+  h1 { font: 600 1.9rem/1.1 Fraunces, Georgia, serif; letter-spacing: -.02em; margin: 0; display: flex; align-items: center; gap: 10px; }
+  .demo { font: 600 .7rem/1 Inter, sans-serif; letter-spacing: .04em; padding: 5px 9px; border-radius: 999px; background: #fbecc9; color: #7a4d00; }
+
+  .hledani { position: relative; justify-self: end; width: 100%; max-width: 440px; }
+  .hledani input {
+    width: 100%; height: 46px; font: inherit; padding: 0 46px 0 44px; border-radius: 14px;
+    border: 1px solid var(--line); background: var(--tile); color: var(--text); -webkit-appearance: none; appearance: none;
   }
-  @media (max-width: 700px) { .ucet { width: 100%; } }
-  .ucet h2 { margin: 0 0 10px; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+  .hledani input::-webkit-search-cancel-button { display: none; }
+  .hledani .lupa { position: absolute; left: 15px; top: 14px; opacity: .55; pointer-events: none; }
+  .hledani .smaz { position: absolute; right: 1px; top: 1px; width: 44px; height: 44px; border: 0; background: none; color: var(--muted); font-size: 1.3rem; }
+  .hledani kbd {
+    position: absolute; right: 14px; top: 12px; pointer-events: none;
+    font: 500 .75rem/20px Inter, sans-serif; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 0 7px;
+  }
+  .hledani input:focus ~ kbd, .hledani input:not(:placeholder-shown) ~ kbd { display: none; }
+  @media not all and (hover: hover) and (pointer: fine) { .hledani kbd { display: none; } }
+  .nic { color: var(--muted); }
+  body.hleda #naposledy, body.hleda .napady { display: none; }
+
+  /* --- Účet: malé tlačítko, podrobnosti až po klepnutí. Stav drží body[data-ucet]: ceka, ven, uvnitr, chyba --- */
+  .menu { position: relative; }
+  .menu > summary { list-style: none; cursor: pointer; border-radius: 999px; display: grid; }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .menu .kruh, .menu .prihlasit { place-items: center; height: 44px; border-radius: 999px; font-weight: 600; }
+  .menu .kruh { display: grid; width: 44px; background: var(--text); color: var(--bg); }
+  .menu .prihlasit { display: none; padding: 0 16px; font-size: .9rem; border: 1px solid var(--line); background: var(--tile); }
+  body[data-ucet="ven"] .menu .kruh { display: none; }
+  body[data-ucet="ven"] .menu .prihlasit { display: grid; }
+  body[data-ucet="chyba"] .menu .kruh { background: var(--error); }
+  .ucet {
+    position: absolute; right: 0; top: 52px; z-index: 20; width: 280px; max-width: calc(100vw - 28px);
+    padding: 14px; border-radius: 16px; background: var(--tile); border: 1px solid var(--line);
+    box-shadow: 0 18px 40px -16px rgba(0,0,0,.45); font-size: .92rem;
+  }
+  .ucet p { margin: 0 0 10px; }
+  .ucet p:last-child { margin-bottom: 0; }
   .ucet form { display: grid; gap: 8px; }
+  .ucet form p { margin: 0; }
   .ucet input {
-    font: inherit; padding: 8px 10px; border-radius: 10px;
+    width: 100%; height: 44px; font: inherit; font-size: 16px; padding: 0 12px; border-radius: 10px;
     border: 1px solid var(--line); background: var(--bg); color: var(--text);
   }
-  .ucet .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .ucet .primary {
-    border: 0; border-radius: 999px; padding: 8px 16px;
-    background: var(--text); color: var(--bg); font: 600 0.85rem Inter, sans-serif; cursor: pointer;
-  }
-  .ucet .primary:disabled { opacity: .4; cursor: default; }
-  .ucet .link { border: 0; background: none; padding: 0; color: var(--muted); font: inherit; font-size: 0.82rem; text-decoration: underline; cursor: pointer; }
-  .ucet .msg { margin: 0; font-size: 0.85rem; color: var(--muted); }
-  .ucet .msg.err { color: var(--error); }
-  .ucet .kdo { font-weight: 600; }
-  .ucet .google {
+  .ucet .hlavni, .ucet .google {
+    width: 100%; min-height: 44px; border-radius: 999px; font-weight: 600; font-size: .92rem;
     display: flex; align-items: center; justify-content: center; gap: 10px;
-    padding: 8px 12px; border-radius: 999px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--text); font: 600 0.88rem Inter, sans-serif; cursor: pointer;
   }
-  .ucet .google:hover { border-color: var(--muted); }
+  .ucet .hlavni { border: 0; background: var(--text); color: var(--bg); }
+  .ucet .hlavni:disabled { opacity: .4; cursor: default; }
+  .ucet .google { border: 1px solid var(--line); background: var(--bg); }
   .ucet .google svg { width: 18px; height: 18px; }
-  .ucet .nebo { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.75rem; margin: 2px 0; }
-  .ucet .nebo::before, .ucet .nebo::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .ucet .radek {
+    display: flex; align-items: center; width: 100%; min-height: 44px; padding: 0 4px; border: 0; border-top: 1px solid var(--line);
+    background: none; color: inherit; font-size: .92rem; text-align: left; text-decoration: none;
+  }
+  .ucet .odkaz { min-height: 44px; border: 0; background: none; padding: 0; color: var(--muted); font-size: .88rem; text-decoration: underline; }
+  .msg { color: var(--muted); }
+  .msg.err { color: var(--error); }
 
-  /* chráněné dlaždice: zámek v pilulce */
-  .tile[data-chraneno] .pill::before { content: "🔒 "; }
-
-  section { margin-bottom: 32px; }
-  [hidden] { display: none !important; }
+  /* --- Sekce --- */
+  section { margin-bottom: 22px; }
   section > h2 {
-    font-size: 0.78rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--muted);
-    margin: 0 0 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--muted);
+    margin: 0 0 10px; display: flex; align-items: center; gap: 12px;
   }
   section > h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+  /* --- Naposledy otevřené --- */
+  body[data-ucet="ven"] #naposledy { display: none; }
+  .zkratky { display: flex; gap: 10px; }
+  .zkr {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 18px 0 12px;
+    border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .95rem; border: 1px solid transparent;
   }
-  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  .zkr span { font-size: 1.25rem; line-height: 1; }
 
-  /* Kompaktní dlaždice: ikona + název + krátký popis */
+  /* --- Dlaždice --- */
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 1240px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .tile {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-height: 84px;
-    padding: 14px 16px;
-    border-radius: 16px;
-    overflow: hidden;
-    text-decoration: none;
-    color: inherit;
-    border: 1px solid transparent;
-    transition: transform .18s ease, box-shadow .18s ease;
+    position: relative; display: flex; align-items: center; gap: 14px; min-height: 88px; padding: 12px 14px;
+    border-radius: 16px; border: 1px solid transparent; text-decoration: none;
   }
-  .tile:hover, .tile:focus-visible {
-    transform: translateY(-2px);
-    box-shadow: 0 12px 26px -14px rgba(0,0,0,.4);
+  .tile .ico { flex: none; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; background: rgba(255,255,255,.14); font-size: 1.7rem; line-height: 1; }
+  .tile.svetla .ico { background: var(--ico-svetla); }
+  .tile .txt { min-width: 0; flex: 1; text-wrap: balance; }
+  .tile h3 { margin: 0 0 2px; font: 600 1.1rem/1.2 Fraunces, Georgia, serif; letter-spacing: -.01em; }
+  .tile p { margin: 0; font-size: .85rem; line-height: 1.35; opacity: .9; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tile, .zkr { transition: transform .15s ease, box-shadow .15s ease; }
+    .tile:active, .zkr:active { transform: scale(.98); }
   }
-  .tile:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
-  .tile .ico {
-    flex: none;
-    width: 52px; height: 52px;
-    display: grid; place-items: center;
-    border-radius: 14px;
-    background: rgba(255,255,255,.14);
-    font-size: 1.7rem; line-height: 1;
-  }
-  .tile .txt { min-width: 0; flex: 1; }
-  .tile h3 {
-    margin: 0 0 2px; font-size: 1.08rem; line-height: 1.2; letter-spacing: -0.01em;
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  }
-  .tile p {
-    margin: 0; font-size: 0.85rem; line-height: 1.35; opacity: .8;
-    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-  }
-  .pill {
-    font: 600 0.62rem/1 Inter, sans-serif; letter-spacing: .04em; white-space: nowrap;
-    padding: 3px 7px; border-radius: 999px; border: 1px solid currentColor; opacity: .85;
+  @media (hover: hover) { .tile:hover, .zkr:hover { box-shadow: 0 12px 26px -14px rgba(0,0,0,.45); } }
+  /* zámek jen dokud není nikdo přihlášený */
+  body[data-ucet="ven"] .tile[data-chraneno]::after { content: "🔒"; position: absolute; right: 9px; top: 7px; font-size: .7rem; }
+
+  /* barvy podle obsahu projektu */
+  .t-plan, .t-math { background-image: linear-gradient(var(--mriz) 1px, transparent 1px), linear-gradient(90deg, var(--mriz) 1px, transparent 1px); background-size: 22px 22px; }
+  .t-plan { --mriz: rgba(220,232,255,.09); color: #dce8ff; background-color: #17325c; }
+  .t-home { color: #7a3e12; background: #fdf1e6; }
+  .t-byty { color: #eef2f7; background: #1f2a37; }
+  .t-fin { color: #e6f4ee; background: #163d32; }
+  .t-akc { color: #e4eefb; background: #10223a; }
+  .t-fx { color: #d8f3e7; background: #0f1a17; }
+  .t-bond { color: #12324a; background: #ffffff; border-color: var(--line); }
+  .t-pod { color: #fff7f0; background: linear-gradient(135deg, #a8431c, #8e2450); }
+  .t-plnv { color: #e3f6f4; background: #0e4a4c; }
+  .t-travel { color: #e5f8f3; background: #143746; }
+  .t-jid { color: #fdeee3; background: #5a2a17; }
+  .t-auto { color: #e9eef1; background: #1c2b35; }
+  .t-dok { color: #e8ecfa; background: #1f2f5c repeating-radial-gradient(circle at 105% -40%, transparent 0 9px, rgba(255,255,255,.055) 9px 10px); }
+  .t-zdr { color: #0f3d2e; background: #e6f4ee; }
+  .t-knihy { color: #4a2f14; background: #f7e8c9; }
+  .t-uni { color: #fbeaf0; background: #4a1626; }
+  .t-math { --mriz: rgba(236,235,255,.06); color: #ecebff; background-color: #26245c; }
+  @media (prefers-color-scheme: dark) {
+    .t-home { color: #ffd2ad; background: #2b1d12; }
+    .t-bond { color: #d6e8f5; background: #16212b; }
+    .t-zdr { color: #d3f0e3; background: #13271f; }
+    .t-knihy { color: #f3e2b8; background: #2e2412; }
+    .t-fx { border-color: var(--line); }
   }
 
-  /* --- Vyhledávání --- */
-  .hledani { position: relative; margin: 0 0 28px; }
-  .hledani input {
-    width: 100%; font: inherit; padding: 12px 40px 12px 44px; border-radius: 14px;
-    border: 1px solid var(--line); background: var(--tile); color: var(--text);
-  }
-  .hledani input:focus { outline: 2px solid var(--text); outline-offset: 2px; }
-  .hledani .lupa { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); opacity: .55; pointer-events: none; }
-  .hledani .smaz {
-    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
-    border: 0; background: none; color: var(--muted); font-size: 1.2rem; cursor: pointer; padding: 4px 8px; border-radius: 8px;
-  }
-  .hledani .smaz[hidden] { display: none; }
-  .nic { color: var(--muted); margin: 0 0 40px; }
-  .nic[hidden] { display: none; }
-
-  /* --- Půdorysy: modrotisk --- */
-  .t-plan {
-    background-color: var(--plan-bg);
-    background-image:
-      linear-gradient(var(--plan-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--plan-grid) 1px, transparent 1px);
-    background-size: 22px 22px;
-    color: var(--plan-ink);
-  }
-  .t-plan h3 { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 1rem; letter-spacing: 0; }
-
-  /* --- Financování RD --- */
-  .t-home { background: var(--home-bg); color: var(--home-ink); }
-
-  /* --- Státní dluhopisy --- */
-  .t-bond { background: var(--bond-bg); color: var(--bond-ink); border-color: var(--line); }
-  .t-bond h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
-
-  /* --- Směnné kurzy: burzovní terminál --- */
-  .t-fx { background: var(--fx-bg); color: var(--fx-ink); }
-  .t-fx .pill { color: var(--fx-accent); }
-
-  /* --- Morning Briefing: svítání --- */
-  .t-pod { background: linear-gradient(135deg, var(--pod-from), var(--pod-to)); color: var(--pod-ink); }
-  /* hlavní odkaz překryje celou dlaždici, tlačítko Spotify leží nad ním */
+  /* Morning Briefing: odkaz překryje celou dlaždici, tlačítko Spotify leží nad ním */
   .t-pod .main-link { color: inherit; text-decoration: none; }
-  .t-pod .main-link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-  .t-pod .spotify {
-    position: relative; z-index: 2;
-    flex: none;
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 7px;
-    border-radius: 999px;
-    background: #121212; color: #fff;
-    font-size: 0.78rem; font-weight: 600; text-decoration: none; white-space: nowrap;
-    transition: transform .15s ease;
+  .t-pod .main-link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 16px; }
+  .t-pod .main-link:focus-visible { outline: 0; }
+  .t-pod .main-link:focus-visible::after { outline: 2px solid var(--text); outline-offset: 3px; }
+  .t-pod .spotify { position: relative; z-index: 2; flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -6px; border-radius: 50%; background: #121212; }
+  .t-pod .spotify svg { width: 20px; height: 20px; }
+
+  /* --- Backlog nápadů (jen po přihlášení) --- */
+  .napady { border: 1px solid var(--line); border-radius: 14px; background: var(--tile); padding: 0 16px; margin: 4px 0 18px; }
+  .napady summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: .95rem; list-style: none; }
+  .napady summary::-webkit-details-marker { display: none; }
+  .napady summary::before { content: "›"; color: var(--muted); font-size: 1.3rem; line-height: 1; width: 12px; }
+  .napady details[open] > summary::before, .napady[open] > summary::before { transform: rotate(90deg); }
+  .napady b { font-weight: 600; color: var(--muted); }
+  .napady[open] { padding-bottom: 10px; }
+  .napady form { display: flex; gap: 8px; margin-bottom: 8px; }
+  .napady form input { flex: 1; min-width: 0; height: 44px; font: inherit; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+  .napady form button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--text); color: var(--bg); font-weight: 600; font-size: .9rem; }
+  .napady form button:disabled { opacity: .35; cursor: default; }
+  .napady ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+  .napady li { display: flex; align-items: center; gap: 6px; border-top: 1px solid var(--line); }
+  .napady li label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 7px 0; cursor: pointer; font-size: .95rem; line-height: 1.35; overflow-wrap: anywhere; }
+  .napady li input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--text); }
+  .napady li small { display: block; color: var(--muted); font-size: .78rem; }
+  .napady li button { flex: none; width: 44px; height: 44px; margin-right: -12px; border: 0; background: none; color: var(--muted); font-size: 1.2rem; }
+  .napady .hotove li label { color: var(--muted); text-decoration: line-through; }
+
+  footer { color: var(--muted); font-size: .8rem; }
+  footer a { color: inherit; display: inline-block; padding: 13px 0; }
+  footer p { margin: 0; }
+
+  /* --- Mobil a úzké okno na iPadu: dva sloupce, jen ikona a název --- */
+  @media (max-width: 700px) {
+    main { padding: 12px 14px 32px; }
+    .lista { grid-template-columns: 1fr auto; gap: 10px 12px; margin-bottom: 16px; }
+    h1 { font-size: 1.65rem; }
+    .hledani { grid-column: 1 / -1; grid-row: 2; max-width: none; }
+    section { margin-bottom: 16px; }
+    section > h2 { margin-bottom: 8px; font-size: .72rem; }
+    .zkratky { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .zkr { flex-direction: column; justify-content: flex-start; gap: 4px; padding: 0; border: 0; border-radius: 16px; background: none; color: var(--text); font-size: .74rem; line-height: 1.3; font-weight: 500; text-align: center; box-shadow: none !important; }
+    .zkr span { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 1.6rem; background: var(--tile); border: 1px solid var(--line); }
+    .napady ul { grid-template-columns: 1fr; }
   }
-  .t-pod .spotify:hover { transform: scale(1.04); }
-  .t-pod .spotify svg { width: 16px; height: 16px; }
-
-
-  /* --- Rodinné cesty: noční mapa a tyrkysová trasa --- */
-  .t-travel { background: var(--travel-bg); color: var(--travel-ink); }
-  .t-travel h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
-  .t-travel .pill { color: var(--travel-accent); }
-
-  /* --- Jídelníček: teplá terakota, talíř, hvězdy hlasování --- */
-  .t-jid { background: var(--jid-bg); color: var(--jid-ink); }
-  .t-jid h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
-  .t-jid .pill { color: var(--jid-accent); }
-
-  /* --- Plánovač: tropická tyrkysová, pruhy volna, slunce --- */
-  .t-plnv { background: var(--plnv-bg); color: var(--plnv-ink); }
-  .t-plnv h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
-  .t-plnv .pill { color: var(--plnv-sun); }
-
-  /* --- Car-log: noční silnice, žlutá z palubky --- */
-  .t-auto { background: var(--auto-bg); color: var(--auto-ink); }
-  .t-auto h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
-  .t-auto .pill { color: var(--auto-accent); }
-
-  /* --- Osobní doklady: ochranný tisk z pasu --- */
-  .t-dok { background: var(--dok-bg) repeating-radial-gradient(circle at 105% -40%, transparent 0 9px, rgba(255,255,255,.055) 9px 10px); color: var(--dok-ink); }
-  .t-dok h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
-  .t-dok .pill { color: var(--dok-accent); }
-
-  .t-knihy { background: var(--knihy-bg); color: var(--knihy-ink); }
-  .t-knihy h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
-  .t-knihy .pill { color: var(--knihy-accent); }
-
-  /* --- Lukas University: akademická vínová + zlatá --- */
-  .t-uni { background: var(--uni-bg); color: var(--uni-ink); }
-  .t-uni h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
-  .t-uni .pill { color: var(--uni-gold); }
-
-  /* --- Math Practice: inkoustová fialová, čtverečkovaný sešit, 7 dní cesty --- */
-  .t-math {
-    background-color: var(--math-bg);
-    background-image:
-      linear-gradient(rgba(236,235,255,.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(236,235,255,.06) 1px, transparent 1px);
-    background-size: 16px 16px;
-    color: var(--math-ink);
+  /* Malé dlaždice: mobil na výšku (2 sloupce) i naležato (4 sloupce) */
+  @media (max-width: 700px), (max-height: 480px) {
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .tile { min-height: 60px; padding: 8px 10px; gap: 10px; border-radius: 14px; }
+    .tile .ico { width: 36px; height: 36px; border-radius: 10px; font-size: 1.2rem; }
+    .tile h3 { margin: 0; font-size: .95rem; }
+    .tile p { display: none; }
+    .t-pod .spotify { width: 34px; height: 34px; margin: 0 -4px 0 -4px; }
+    .t-pod .spotify::after { content: ""; position: absolute; inset: -8px -6px; }   /* prst trefí i vedle */
+    .t-pod .spotify svg { width: 18px; height: 18px; }
+    body[data-ucet="ven"] .tile[data-chraneno]::after { right: 7px; top: 4px; font-size: .6rem; }
   }
-  .t-math h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
-  .t-math .pill { color: var(--math-gold); }
-
-  /* --- Byty k pronájmu: noční fasády, svítí okna --- */
-  .t-byty { background: var(--byty-bg); color: var(--byty-ink); }
-  .t-byty h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
-  .t-byty .pill { color: var(--byty-lit); }
-
-  /* --- Rodinné finance: účetní kniha, zelená --- */
-  .t-fin { background: var(--fin-bg); color: var(--fin-ink); }
-  .t-fin h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
-  .t-fin .pill { color: var(--fin-accent); }
-
-  /* --- Akcie a ETF: noční burza, zelená svíčka --- */
-  .t-akc { background: var(--akc-bg); color: var(--akc-ink); }
-  .t-akc h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
-  .t-akc .pill { color: var(--akc-accent); }
-
-  /* --- Zdraví: mátová, tep srdce --- */
-  .t-zdr { background: var(--zdr-bg); color: var(--zdr-ink); }
-  .t-zdr h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
-  .t-zdr .pill { color: var(--zdr-accent); }
-
-  /* --- Dokumentace: otevřená kniha s kódem --- */
-  .t-docs { background: var(--tile); color: var(--text); border-color: var(--line); }
-  .t-docs .ico, .t-bond .ico, .t-home .ico { background: rgba(0,0,0,.07); }
-  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .t-docs .ico, :root:not([data-theme="light"]) .t-bond .ico, :root:not([data-theme="light"]) .t-home .ico { background: rgba(255,255,255,.1); } }
-  :root[data-theme="dark"] .t-docs .ico, :root[data-theme="dark"] .t-bond .ico, :root[data-theme="dark"] .t-home .ico { background: rgba(255,255,255,.1); }
-  .t-docs h3 { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.12rem; }
-
-  /* --- Backlog nápadů --- */
-  .backlog { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  @media (max-width: 900px) { .backlog { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .backlog { grid-template-columns: 1fr; } }
-  .idea {
-    position: relative;
-    display: flex; flex-direction: column; gap: 10px;
-    min-height: 112px;
-    padding: 14px 14px 12px;
-    border: 1.5px dashed var(--line);
-    border-radius: 14px;
-    background: color-mix(in srgb, var(--tile) 55%, transparent);
+  @media (max-width: 700px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 379px) { .tile { padding: 8px; gap: 8px; } .tile h3 { font-size: .9rem; } }
+  @media (max-width: 359px) {
+    .tile .ico { width: 30px; height: 30px; font-size: 1rem; } .tile h3 { font-size: .84rem; }
+    .t-pod .spotify { display: none; }
   }
-  .idea .kind {
-    align-self: flex-start;
-    font: 500 0.68rem/1 "JetBrains Mono", ui-monospace, monospace;
-    text-transform: uppercase; letter-spacing: .06em;
-    color: var(--muted);
-  }
-  .idea .text { flex: 1; font-size: 0.95rem; line-height: 1.35; overflow-wrap: anywhere; }
-  .idea .actions { display: flex; justify-content: space-between; align-items: center; }
-  .idea label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--muted); cursor: pointer; }
-  .idea input[type=checkbox] { accent-color: var(--text); margin: 0; }
-  .idea .del {
-    border: 0; background: none; color: var(--muted); cursor: pointer;
-    font-size: 1.1rem; line-height: 1; padding: 2px 4px; border-radius: 6px;
-    opacity: 0; transition: opacity .15s;
-  }
-  .idea:hover .del, .idea .del:focus-visible { opacity: 1; }
-  @media (hover: none) { .idea .del { opacity: .6; } }
-  .idea.done { opacity: .5; }
-  .idea.done .text { text-decoration: line-through; }
-  .add-idea { border-style: solid; border-color: var(--text); background: var(--tile); }
-  .add-idea textarea {
-    flex: 1; resize: none; border: 0; outline: 0; background: none; color: var(--text);
-    font: inherit; font-size: 0.95rem; min-height: 48px;
-  }
-  .add-idea button {
-    align-self: flex-end;
-    border: 0; border-radius: 999px; padding: 6px 14px;
-    background: var(--text); color: var(--bg);
-    font: 600 0.8rem Inter, sans-serif; cursor: pointer;
-  }
-  .add-idea button:disabled { opacity: .35; cursor: default; }
-  .backlog-note { color: var(--muted); font-size: 0.8rem; margin: 10px 0 0; }
-
-  footer { color: var(--muted); font-size: 0.85rem; margin-top: 8px; }
-  footer code { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.8rem; }
+  @media (min-width: 701px) and (max-width: 800px) { .tile { gap: 10px; padding: 12px; } .tile .ico { width: 44px; height: 44px; font-size: 1.45rem; } }
 </style>
 </head>
-<body>
-<main>
-  <header>
-    <div>
-      <h1>Rozcestník</h1>
-      <p>Všechno, co jsem si nakódoval, na jednom místě — od stavby domu po kurzy měn.</p>
-    </div>
-    <aside class="ucet" id="ucet" aria-live="polite"><p class="msg">Načítám…</p></aside>
-  </header>
-
-  <div class="hledani" role="search">
-    <svg class="lupa" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-    <input type="search" id="hledej" placeholder="Hledat projekt…  (stiskni /)" aria-label="Hledat projekt" autocomplete="off">
-    <button type="button" class="smaz" id="hledej-smaz" aria-label="Smazat hledání" hidden>×</button>
-  </div>
-  <p class="nic" id="nic" hidden>Nic nenalezeno.</p>
-
-  <section class="skupina">
-    <h2>Dům Cvrčovice</h2>
-    <div class="grid">
-
-      <a class="tile t-plan" href="https://jakubpechoucek-glitch.github.io/pudorysy-Cvrcovice/">
-        <span class="ico" aria-hidden="true">📐</span>
-        <span class="txt"><h3>Půdorysy&nbsp;Cvrčovice <span class="pill">WEB</span></h3><p>Interaktivní půdorysy domu: dveře, okna, povrchy, nábytek, EZS, svítidla.</p></span>
-      </a>
-
-      <a class="tile t-home" data-chraneno href="https://jakubpechoucek-glitch.github.io/assets_dashboard/">
-        <span class="ico" aria-hidden="true">🏡</span>
-        <span class="txt"><h3>Financování RD <span class="pill">WEB</span></h3><p>Přehled financování rodinného domu Pěchoučkovi.</p></span>
-      </a>
-
-    </div>
-  </section>
-
-  <section class="skupina">
-    <h2>Nemovitosti, peníze a trhy</h2>
-    <div class="grid">
-
-      <a class="tile t-byty" data-chraneno href="https://jakubpechoucek-glitch.github.io/bytykpronajmu/">
-        <span class="ico" aria-hidden="true">🏢</span>
-        <span class="txt"><h3>Byty k pronájmu <span class="pill">WEB</span></h3><p>Karty bytů, historie pronájmů, nájemné, výnosy a odpisy.</p></span>
-      </a>
-
-      <a class="tile t-fin" data-chraneno href="https://jakubpechoucek-glitch.github.io/rodinne-finance/">
-        <span class="ico" aria-hidden="true">💰</span>
-        <span class="txt"><h3>Rodinné finance <span class="pill">WEB</span></h3><p>Majetek, stavy účtů a cash flow. Měsíční uzávěrka, export do Excelu.</p></span>
-      </a>
-
-      <a class="tile t-akc" data-chraneno href="https://jakubpechoucek-glitch.github.io/akcie/">
-        <span class="ico" aria-hidden="true">📊</span>
-        <span class="txt"><h3>Akcie a ETF <span class="pill">WEB</span></h3><p>Portfolio u XTB, Portu a Revolutu. Výnos, dividendy, uzávěrka.</p></span>
-      </a>
-
-      <a class="tile t-fx" data-chraneno href="https://jakubpechoucek-glitch.github.io/smenne_kurzy/">
-        <span class="ico" aria-hidden="true">💱</span>
-        <span class="txt"><h3>Směnné kurzy <span class="pill">WEB</span></h3><p>Vyplatí se dnes směnit? Kurz ČNB, Exchange a Revolut, hlídání kurzu.</p></span>
-      </a>
-
-      <a class="tile t-bond" href="https://jakubpechoucek-glitch.github.io/statni-dluhopisy/">
-        <span class="ico" aria-hidden="true">📈</span>
-        <span class="txt"><h3>Státní dluhopisy <span class="pill">WEB</span></h3><p>Přehled státních dluhopisů a jejich výnosů.</p></span>
-      </a>
-
-      <div class="tile t-pod">
-        <span class="ico" aria-hidden="true">🎙️</span>
-        <span class="txt"><h3><a class="main-link" href="https://jakubpechoucek-glitch.github.io/news-podcast/">Morning Briefing</a> <span class="pill">WEB</span></h3><p>Automatický denní audio podcast o financích a geopolitice.</p></span>
-        <a class="spotify" href="https://open.spotify.com/show/2SYXEAofkGYrTRx9NTOHEx" aria-label="Poslouchat na Spotify" title="Poslouchat na Spotify">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M6.5 9.2c3.6-1.1 7.8-.8 11 1M7 12.4c3-.9 6.3-.6 9 .9M7.6 15.4c2.4-.6 4.9-.4 7 .8" stroke="#121212" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
-        </a>
-      </div>
-
-    </div>
-  </section>
-
-  <section class="skupina">
-    <h2>Rodina</h2>
-    <div class="grid">
-
-      <a class="tile t-plnv" data-chraneno href="https://jakubpechoucek-glitch.github.io/planovac/">
-        <span class="ico" aria-hidden="true">🌴</span>
-        <span class="txt"><h3>Plánovač <span class="pill">WEB</span></h3><p>Kdo má kdy volno, společná volna a hlasování, kam vyrazit.</p></span>
-      </a>
-
-      <a class="tile t-travel" data-chraneno href="https://jakubpechoucek-glitch.github.io/rodinne-cesty/">
-        <span class="ico" aria-hidden="true">🗺️</span>
-        <span class="txt"><h3>Rodinné cesty <span class="pill">WEB · BETA</span></h3><p>Interaktivní mapa světa, historie cest a časová osa rodinného cestování.</p></span>
-      </a>
-
-      <a class="tile t-jid" data-chraneno href="https://jakubpechoucek-glitch.github.io/jidelnicek/">
-        <span class="ico" aria-hidden="true">🍽️</span>
-        <span class="txt"><h3>Jídelníček <span class="pill">WEB</span></h3><p>Co se bude vařit příští týden: hlasování, recepty, nákupní seznam.</p></span>
-      </a>
-
-      <a class="tile t-auto" data-chraneno href="https://jakubpechoucek-glitch.github.io/car-log/">
-        <span class="ico" aria-hidden="true">🚗</span>
-        <span class="txt"><h3>Car-log <span class="pill">WEB</span></h3><p>Tankování, spotřeba, náklady a termíny rodinných aut.</p></span>
-      </a>
-
-      <a class="tile t-dok" data-chraneno href="https://jakubpechoucek-glitch.github.io/osobni_doklady/">
-        <span class="ico" aria-hidden="true">🪪</span>
-        <span class="txt"><h3>Osobní doklady <span class="pill">WEB</span></h3><p>Pasy, občanky a řidičáky: kdy začít vyřizovat nové a kde je sken.</p></span>
-      </a>
-
-    </div>
-  </section>
-
-  <section class="skupina">
-    <h2>Knihy a čtení</h2>
-    <div class="grid">
-
-      <a class="tile t-knihy" data-chraneno href="https://jakubpechoucek-glitch.github.io/ctenarsky-denik/">
-        <span class="ico" aria-hidden="true">📖</span>
-        <span class="txt"><h3>Čtenářský deník <span class="pill">WEB</span></h3><p>Co právě čtu a co jsem přečetl: data čtení, rychlost a přehledy.</p></span>
-      </a>
-
-    </div>
-  </section>
-
-  <section class="skupina">
-    <h2>Zdraví</h2>
-    <div class="grid">
-
-      <a class="tile t-zdr" data-chraneno data-sso="zdravi" href="https://health-dashboard-5621.onrender.com/">
-        <span class="ico" aria-hidden="true">🫀</span>
-        <span class="txt"><h3>Zdravotní přehled <span class="pill">APP</span></h3><p>Osobní časová osa: Garmin, krevní rozbory, vyšetření a genetika na jednom místě.</p></span>
-      </a>
-
-    </div>
-  </section>
-
-  <section class="skupina">
-    <h2>Vzdělání</h2>
-    <div class="grid">
-
-      <a class="tile t-uni" data-sso="lukas" href="https://lukas-university.onrender.com">
-        <span class="ico" aria-hidden="true">🎓</span>
-        <span class="txt"><h3>Lukas University <span class="pill">APP</span></h3><p>Výběr vysoké školy podle predikce IB: programy, scénáře známek.</p></span>
-      </a>
-
-      <a class="tile t-math" href="https://jakubpechoucek-glitch.github.io/mathpractise/">
-        <span class="ico" aria-hidden="true">➗</span>
-        <span class="txt"><h3>Math Practice <span class="pill">WEB · 7 dní</span></h3><p>Příprava na assessment: exponenty a logaritmy v 7 kolech.</p></span>
-      </a>
-
-    </div>
-  </section>
-
-  <section class="skupina">
-    <h2>Pro inspiraci</h2>
-    <div class="grid">
-
-      <a class="tile t-docs" href="dokumentace/">
-        <span class="ico" aria-hidden="true">📚</span>
-        <span class="txt"><h3>Jak je to postavené <span class="pill">DOKUMENTACE</span></h3><p>Dokumentace projektů: technologie, data, hosting a osvědčené tipy.</p></span>
-      </a>
-
-    </div>
-  </section>
-
-  <!-- ============ BACKLOG ============ -->
-  <section id="backlog-sekce">
-    <h2>Backlog nápadů</h2>
-    <div class="backlog" id="backlog">
-      <form class="idea add-idea" id="add-idea">
-        <span class="kind">+ Nový nápad</span>
-        <textarea id="idea-text" rows="2" placeholder="Agent / aplikace na…" aria-label="Nový nápad"></textarea>
-        <button type="submit" disabled>Přidat</button>
-      </form>
-    </div>
-    <p class="backlog-note">Přidané nápady a odškrtnutí se ukládají jen v tomhle prohlížeči.</p>
-  </section>
-
-  <footer>Rozcestník si zaznamenává, kdo a kdy otevřel kterou aplikaci. Záznamy vidí jen správce a po roce se mažou.<br>Nový projekt přidáš zkopírováním jedné dlaždice (<code>&lt;a class="tile …"&gt;</code> s ikonou, názvem a krátkým popisem) do příslušné sekce v souboru index.html.</footer>
-</main>
+<body data-ucet="ceka">
 <script>
+  // Hned při načtení, ať stránka neposkočí: ukázka, uložené přihlášení, nebo nikdo.
+  const DEMO = new URLSearchParams(location.search).has("demo");
+  (function () {
+    let ulozene = false;
+    try { ulozene = Boolean(localStorage.getItem("rodina-auth")); } catch (e) {}
+    document.body.dataset.ucet = DEMO ? "uvnitr" : ulozene ? "ceka" : "ven";
+  })();
+</script>
+<main>
+  <header class="lista">
+    <h1>Rozcestník <span class="demo" id="demo" hidden>DEMO</span></h1>
+    <div class="hledani" role="search">
+      <svg class="lupa" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input type="search" id="hledej" placeholder="Hledat aplikaci…" aria-label="Hledat aplikaci" autocomplete="off" enterkeyhint="go">
+      <kbd aria-hidden="true">/</kbd>
+      <button type="button" class="smaz" id="hledej-smaz" aria-label="Smazat hledání" hidden>×</button>
+    </div>
+    <details class="menu" id="menu">
+      <summary aria-label="Účet"><span class="kruh" id="inicial" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg>
+      </span><span class="prihlasit">Přihlásit</span></summary>
+      <div class="ucet" id="ucet" aria-live="polite"><p class="msg">Načítám…</p></div>
+    </details>
+  </header>
+  <p class="nic" id="nic" role="status" hidden></p>
+
+  <section id="naposledy" hidden>
+    <h2>Naposledy otevřené</h2>
+    <div class="zkratky" id="zkratky"></div>
+  </section>
+
+  <!-- Nová aplikace = zkopírovat jednu dlaždici. data-chraneno: chce přihlášení. data-hledej: další slova pro hledání. -->
+  <section class="skupina">
+    <h2>Dům a nemovitosti</h2>
+    <div class="grid">
+      <a class="tile t-plan" href="https://jakubpechoucek-glitch.github.io/pudorysy-Cvrcovice/" data-hledej="cvrčovice barák stavba elektro zásuvky kamery fotovoltaika">
+        <span class="ico" aria-hidden="true">📐</span><div class="txt"><h3>Půdorysy</h3><p>Dveře, okna, povrchy, nábytek, svítidla</p></div></a>
+      <a class="tile t-home svetla" data-chraneno href="https://jakubpechoucek-glitch.github.io/assets_dashboard/" data-hledej="cvrčovice barák stavba peníze rozpočet faktury hypotéka">
+        <span class="ico" aria-hidden="true">🏡</span><div class="txt"><h3>Financování RD</h3><p>Výdaje na stavbu domu a poslední platby</p></div></a>
+      <a class="tile t-byty" data-chraneno href="https://jakubpechoucek-glitch.github.io/bytykpronajmu/" data-hledej="nájem nájemné nájemník hypotéka kauce investice odpisy">
+        <span class="ico" aria-hidden="true">🏢</span><div class="txt"><h3>Byty k&nbsp;pronájmu</h3><p>Nájmy, smlouvy, výnosy a vyúčtování</p></div></a>
+    </div>
+  </section>
+
+  <section class="skupina">
+    <h2>Peníze a trhy</h2>
+    <div class="grid">
+      <a class="tile t-fin" data-chraneno href="https://jakubpechoucek-glitch.github.io/rodinne-finance/" data-hledej="účet banka úspory rozpočet investice hypotéka výpisy">
+        <span class="ico" aria-hidden="true">💰</span><div class="txt"><h3>Rodinné finance</h3><p>Majetek, měsíční uzávěrka a cash flow</p></div></a>
+      <a class="tile t-akc" data-chraneno href="https://jakubpechoucek-glitch.github.io/akcie/" data-hledej="investice burza fondy xtb portu revolut">
+        <span class="ico" aria-hidden="true">📊</span><div class="txt"><h3>Akcie a ETF</h3><p>Hodnota portfolia, výnos a dividendy</p></div></a>
+      <a class="tile t-fx" data-chraneno href="https://jakubpechoucek-glitch.github.io/smenne_kurzy/" data-hledej="euro eur dolar usd libra koruna měna směnárna exchange revolut čnb">
+        <span class="ico" aria-hidden="true">💱</span><div class="txt"><h3>Směnné kurzy</h3><p>Vyplatí se dnes směnit? A&nbsp;kde?</p></div></a>
+      <a class="tile t-bond svetla" href="https://jakubpechoucek-glitch.github.io/statni-dluhopisy/" data-hledej="investice spoření dluhopis republiky">
+        <span class="ico" aria-hidden="true">📈</span><div class="txt"><h3>Státní dluhopisy</h3><p>Kalkulačka výnosů podle inflace</p></div></a>
+      <div class="tile t-pod" data-hledej="zprávy rádio poslech audio ekonomika geopolitika spotify">
+        <span class="ico" aria-hidden="true">🎙️</span><div class="txt"><h3><a class="main-link" href="https://jakubpechoucek-glitch.github.io/news-podcast/">Morning Briefing</a></h3><p>Denní podcast o&nbsp;trzích a světě</p></div>
+        <a class="spotify" href="https://open.spotify.com/show/2SYXEAofkGYrTRx9NTOHEx" aria-label="Poslouchat na Spotify" title="Poslouchat na Spotify">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M6.5 9.2c3.6-1.1 7.8-.8 11 1M7 12.4c3-.9 6.3-.6 9 .9M7.6 15.4c2.4-.6 4.9-.4 7 .8" stroke="#121212" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="skupina">
+    <h2>Rodina a zdraví</h2>
+    <div class="grid">
+      <a class="tile t-plnv" data-chraneno href="https://jakubpechoucek-glitch.github.io/planovac/" data-hledej="dovolená prázdniny kalendář svátky hlasování">
+        <span class="ico" aria-hidden="true">🌴</span><div class="txt"><h3>Plánovač</h3><p>Kdo má kdy volno a kam vyrazíme</p></div></a>
+      <a class="tile t-travel" data-chraneno href="https://jakubpechoucek-glitch.github.io/rodinne-cesty/" data-hledej="dovolená cestování výlet letenky země">
+        <span class="ico" aria-hidden="true">🗺️</span><div class="txt"><h3>Rodinné cesty</h3><p>Mapa světa, historie cest a lety</p></div></a>
+      <a class="tile t-jid" data-chraneno href="https://jakubpechoucek-glitch.github.io/jidelnicek/" data-hledej="jídlo vaření večeře oběd nákupní seznam menu">
+        <span class="ico" aria-hidden="true">🍽️</span><div class="txt"><h3>Jídelníček</h3><p>Hlasování o&nbsp;jídlech, recepty a nákup</p></div></a>
+      <a class="tile t-auto" data-chraneno href="https://jakubpechoucek-glitch.github.io/car-log/" data-hledej="auto benzín nafta stk pojištění náklady">
+        <span class="ico" aria-hidden="true">🚗</span><div class="txt"><h3>Car-log</h3><p>Tankování, spotřeba, servis a termíny</p></div></a>
+      <a class="tile t-dok" data-chraneno href="https://jakubpechoucek-glitch.github.io/osobni_doklady/" data-hledej="pas pasy občanka řidičák vízum platnost">
+        <span class="ico" aria-hidden="true">🪪</span><div class="txt"><h3>Osobní doklady</h3><p>Kdy vyřídit nový doklad a kde je sken</p></div></a>
+      <a class="tile t-zdr svetla" data-chraneno data-sso="zdravi" href="https://health-dashboard-5621.onrender.com/" data-hledej="doktor lékař krev hodinky kroky spánek">
+        <span class="ico" aria-hidden="true">🫀</span><div class="txt"><h3>Zdravotní přehled</h3><p>Garmin, krevní rozbory a vyšetření</p></div></a>
+    </div>
+  </section>
+
+  <section class="skupina">
+    <h2>Učení a čtení</h2>
+    <div class="grid">
+      <a class="tile t-knihy svetla" data-chraneno href="https://jakubpechoucek-glitch.github.io/ctenarsky-denik/" data-hledej="kniha knihy knížka">
+        <span class="ico" aria-hidden="true">📖</span><div class="txt"><h3>Čtenářský deník</h3><p>Co právě čtu a co jsem přečetl</p></div></a>
+      <a class="tile t-uni" data-sso="lukas" href="https://lukas-university.onrender.com" data-hledej="škola univerzita studium známky">
+        <span class="ico" aria-hidden="true">🎓</span><div class="txt"><h3>Lukas University</h3><p>Výběr vysoké školy podle IB</p></div></a>
+      <a class="tile t-math" href="https://jakubpechoucek-glitch.github.io/mathpractise/" data-hledej="matematika škola počítání test příklady">
+        <span class="ico" aria-hidden="true">➗</span><div class="txt"><h3>Math Practice</h3><p>Exponenty a logaritmy v&nbsp;7 kolech</p></div></a>
+    </div>
+  </section>
+
+  <!-- Nápady jsou v databázi (tabulka roz_napady), vidí je jen přihlášení členové rodiny. -->
+  <details class="napady" id="napady" hidden>
+    <summary>Backlog nápadů <b id="napady-pocet"></b></summary>
+    <form id="napad-novy">
+      <input id="napad-text" maxlength="500" placeholder="Agent / aplikace na…" aria-label="Nový nápad" autocomplete="off" enterkeyhint="done">
+      <button type="submit" disabled>Přidat</button>
+    </form>
+    <p class="msg err" id="napady-chyba" role="alert" hidden></p>
+    <ul id="napady-seznam"></ul>
+    <details class="hotove" id="napady-hotove"><summary>Hotové <b></b></summary><ul></ul></details>
+  </details>
+
+  <footer>
+    <a href="dokumentace/">Jak je to postavené</a>
+    <p>Rozcestník zaznamenává, kdo a kdy otevřel kterou aplikaci. Vidí to jen správce, po roce se záznamy mažou.</p>
+  </footer>
+</main>
+
+<script>
+  // ---------------------------------------------------------- naposledy otevřené
+  // Zapisuje je auth.js do tohoto prohlížeče (klíč „naposledy“); starší návštěvy se vezmou ze značek „pristup-den:…“.
+  function zkratky() {
+    // stejný krátký název jako RodinaAuth.projektZUrl (auth.js v tuhle chvíli ještě není načtený)
+    const slug = (href) => { const u = new URL(href); return (u.hostname.endsWith("github.io") ? u.pathname.split("/")[1] : u.hostname.split(".")[0]).toLowerCase(); };
+    const kdy = new Map();
+    const pridej = (p, cas) => { if (cas > (kdy.get(p) || 0)) kdy.set(p, cas); };
+    if (DEMO) ["planovac", "jidelnicek", "rodinne-finance", "car-log"].forEach((p, i) => pridej(p, 10 - i));
+    else try {
+      Object.entries(JSON.parse(localStorage.getItem("naposledy") || "{}") || {}).forEach(([p, cas]) => pridej(p, Number(cas)));
+      for (const k of Object.keys(localStorage)) if (k.startsWith("pristup-den:")) {
+        const [r, m, d] = localStorage.getItem(k).split("-").map(Number);
+        pridej(k.slice(12), new Date(r, m - 1, d).getTime());
+      }
+    } catch (e) {}
+    const odkazy = [...document.querySelectorAll("a.tile, .tile .main-link")]
+      .map((a) => ({ a, cas: kdy.get(slug(a.href)) || 0 })).filter((o) => o.cas).sort((x, y) => y.cas - x.cas).slice(0, 4);
+    document.getElementById("zkratky").replaceChildren(...odkazy.map(({ a }) => {
+      const dlazdice = a.closest(".tile"), z = document.createElement("a"), ikona = document.createElement("span");
+      z.className = "zkr " + [...dlazdice.classList].find((t) => t.startsWith("t-"));
+      z.href = a.href;
+      if (a.dataset.sso) z.dataset.sso = a.dataset.sso;
+      ikona.setAttribute("aria-hidden", "true");
+      ikona.textContent = dlazdice.querySelector(".ico").textContent;
+      z.append(ikona, dlazdice.querySelector("h3").textContent);
+      return z;
+    }));
+    document.getElementById("naposledy").hidden = !odkazy.length;
+  }
+  zkratky();
+  window.addEventListener("pageshow", (e) => { if (e.persisted) zkratky(); });   // návrat tlačítkem Zpět
+
   // ---------------------------------------------------------- vyhledávání
   (function () {
-    const vstup = document.getElementById("hledej"), smaz = document.getElementById("hledej-smaz");
-    const nic = document.getElementById("nic"), backlog = document.getElementById("backlog-sekce");
+    const vstup = document.getElementById("hledej"), smaz = document.getElementById("hledej-smaz"), nic = document.getElementById("nic");
     const norm = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    const dlazdice = [...document.querySelectorAll(".skupina .tile")].map((el) => ({ el, text: norm(el.textContent) }));
     const skupiny = [...document.querySelectorAll(".skupina")];
+    const dlazdice = skupiny.flatMap((g) => [...g.querySelectorAll(".tile")].map((el) =>
+      ({ el, text: norm([el.textContent, el.dataset.hledej, g.querySelector("h2").textContent].join(" ")) })));
+    function najdi(slova) { return new Set(dlazdice.filter((d) => slova.every((w) => d.text.includes(w))).map((d) => d.el)); }
     function filtruj() {
       const slova = norm(vstup.value).split(/\s+/).filter(Boolean);
-      let nalezeno = 0;
-      for (const d of dlazdice) {
-        const ok = slova.every((w) => d.text.includes(w));
-        d.el.hidden = !ok;
-        if (ok) nalezeno++;
-      }
+      let nalezene = najdi(slova);
+      // Nic? Zkusit to bez koncovky (auta → aut, školu → skol).
+      if (!nalezene.size) nalezene = najdi(slova.map((w) => (w.length > 3 ? w.slice(0, -1) : w)));
+      for (const d of dlazdice) d.el.hidden = !nalezene.has(d.el);
       for (const g of skupiny) g.hidden = !g.querySelector(".tile:not([hidden])");
-      backlog.hidden = slova.length > 0;
-      nic.hidden = nalezeno > 0;
+      document.body.classList.toggle("hleda", slova.length > 0);
+      nic.textContent = `Pro „${vstup.value.trim()}“ jsem nic nenašel.`;
+      nic.hidden = nalezene.size > 0;
       smaz.hidden = !vstup.value;
     }
+    const zrus = () => { vstup.value = ""; filtruj(); };
     vstup.addEventListener("input", filtruj);
-    smaz.addEventListener("click", () => { vstup.value = ""; filtruj(); vstup.focus(); });
+    smaz.addEventListener("click", () => { zrus(); vstup.focus(); });
     vstup.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") { vstup.value = ""; filtruj(); }
-      if (e.key === "Enter") { const prvni = document.querySelector(".skupina .tile:not([hidden])"); if (prvni && vstup.value) (prvni.matches("a") ? prvni : prvni.querySelector("a")).click(); }
+      if (e.key === "Escape") zrus();
+      if (e.key === "Enter" && vstup.value.trim()) {
+        const prvni = document.querySelector(".skupina .tile:not([hidden])");
+        if (prvni) (prvni.matches("a") ? prvni : prvni.querySelector("a")).click();
+      }
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "/" && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); vstup.focus(); }
@@ -561,11 +407,11 @@
   })();
 </script>
 <script src="vendor/supabase-js-2.45.4.js"></script>
-<script src="auth.js"></script>
+<script src="auth.js?v=2"></script>
 <script>
   // ---------------------------------------------------------- přihlášení
   (function () {
-    const box = document.getElementById("ucet");
+    const box = document.getElementById("ucet"), menu = document.getElementById("menu"), kruh = document.getElementById("inicial");
     const A = window.RodinaAuth;
     const next = A.bezpecnyNavrat(new URLSearchParams(location.search).get("next") || "");
     // ?sso=lukas – web na jiné doméně chce přihlášení; po přihlášení ho tam pošleme zpět
@@ -574,13 +420,26 @@
     const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
     let obnova = A.zOdkazuNaObnovu;
 
-    function formular(titulek, pole, tlacitko, odeslat, pod = "") {
-      box.innerHTML = `<h2>${titulek}</h2>
-        <form>${pole}
-          <div class="row"><button class="primary" type="submit">${tlacitko}</button>${pod}</div>
-          <p class="msg" hidden></p>
-        </form>`;
-      const form = box.querySelector("form"), msg = box.querySelector(".msg"), btn = form.querySelector(".primary");
+    // stav: ceka | ven | uvnitr | chyba
+    function ucet(stav, html, otevrit) {
+      document.body.dataset.ucet = stav;
+      box.innerHTML = html;
+      if (otevrit) menu.open = true;
+    }
+    const naKlik = (id, co) => { const b = box.querySelector("#" + id); if (b) b.onclick = co; };
+
+    // Název aplikace, do které se člověk po přihlášení vrátí.
+    function cilovaAplikace() {
+      const adresa = next || (ssoCil && A.SSO_CILE[ssoCil]);
+      if (!adresa) return "";
+      const a = [...document.querySelectorAll("a.tile")].find((d) => A.projektZUrl(d.href) === A.projektZUrl(adresa));
+      return a ? a.querySelector("h3").textContent : "";
+    }
+
+    function formular(pole, tlacitko, odeslat, pod = "") {
+      const form = document.createElement("form");
+      form.innerHTML = `${pole}<button class="hlavni" type="submit">${tlacitko}</button><p class="msg" role="status" hidden></p>${pod}`;
+      const msg = form.querySelector(".msg"), btn = form.querySelector(".hlavni");
       form.addEventListener("submit", async (e) => {
         e.preventDefault();
         btn.disabled = true; msg.hidden = true;
@@ -588,67 +447,83 @@
         catch (err) { msg.textContent = err.message || String(err); msg.className = "msg err"; msg.hidden = false; }
         finally { btn.disabled = false; }
       });
-      return box;
+      box.append(form);
+      return form;
     }
 
     function prihlaseni() {
-      formular("Přihlášení",
-        `<input name="email" type="email" autocomplete="username" placeholder="E-mail" required>
-         <input name="heslo" type="password" autocomplete="current-password" placeholder="Heslo" required>`,
+      const cil = cilovaAplikace();
+      ucet("ven", `${next || ssoCil ? `<p>${cil ? `Pro otevření aplikace <strong>${esc(cil)}</strong> se přihlas.` : "Pro pokračování se přihlas."}</p>` : ""}
+        <button class="google" type="button" id="google">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.1-4 1.1-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>
+          Přihlásit přes Google
+        </button>
+        <p class="msg err" id="google-chyba" hidden></p>
+        <button class="odkaz" type="button" id="emailem">Přihlásit e-mailem</button>`, Boolean(next || ssoCil));
+      naKlik("google", async () => {
+        try { await A.prihlasitGoogle(); }
+        catch (err) { const m = box.querySelector("#google-chyba"); m.textContent = err.message; m.hidden = false; }
+      });
+      naKlik("emailem", emailem);
+    }
+
+    function emailem() {
+      box.innerHTML = "";
+      formular(`<input name="email" type="email" autocomplete="username" placeholder="E-mail" aria-label="E-mail" required>
+         <input name="heslo" type="password" autocomplete="current-password" placeholder="Heslo" aria-label="Heslo" required>`,
         "Přihlásit",
         async (f) => { await A.prihlasit(f.get("email"), f.get("heslo")); await vykresli(); },
-        `<button class="link" type="button" id="zapom">Zapomenuté heslo?</button>`);
-      box.querySelector("form").insertAdjacentHTML("afterbegin",
-        `<button class="google" type="button" id="google">
-           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 7.9-2.9l-3.9-3c-1.1.7-2.4 1.1-4 1.1-3.1 0-5.7-2.1-6.6-4.9h-4v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.4 14.3a7.2 7.2 0 0 1 0-4.6V6.6h-4a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.7 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.4 6.6l4 3.1C6.3 6.9 8.9 4.8 12 4.8z"/></svg>
-           Přihlásit přes Google
-         </button>
-         <div class="nebo">nebo e-mailem</div>`);
-      box.querySelector("#google").onclick = async () => {
-        try { await A.prihlasitGoogle(); }
-        catch (err) { const m = box.querySelector(".msg"); m.textContent = err.message; m.className = "msg err"; m.hidden = false; }
-      };
-      if (next || ssoCil) box.insertAdjacentHTML("beforeend", `<p class="msg" style="margin-top:8px">Pro pokračování se přihlas.</p>`);
-      box.querySelector("#zapom").onclick = zapomenute;
+        `<div style="display:flex;justify-content:space-between"><button class="odkaz" type="button" id="zpet">Zpět</button><button class="odkaz" type="button" id="zapom">Zapomenuté heslo?</button></div>`)
+        .querySelector("input").focus();
+      naKlik("zpet", prihlaseni);
+      naKlik("zapom", zapomenute);
     }
 
     function zapomenute() {
-      formular("Obnova hesla",
-        `<input name="email" type="email" autocomplete="username" placeholder="E-mail" required>`,
-        "Poslat odkaz",
+      box.innerHTML = "";
+      formular(`<input name="email" type="email" autocomplete="username" placeholder="E-mail" aria-label="E-mail" required>`,
+        "Poslat odkaz na nové heslo",
         async (f, msg) => { await A.obnovaHesla(f.get("email")); msg.textContent = "Odkaz na nastavení hesla je v e-mailu."; msg.className = "msg"; msg.hidden = false; },
-        `<button class="link" type="button" id="zpet">Zpět</button>`);
-      box.querySelector("#zpet").onclick = prihlaseni;
+        `<button class="odkaz" type="button" id="zpet">Zpět</button>`);
+      naKlik("zpet", emailem);
     }
 
     function noveHeslo(zpet) {
-      formular("Nové heslo",
-        `<input name="h1" type="password" autocomplete="new-password" placeholder="Nové heslo (min. 8 znaků)" minlength="8" required>
-         <input name="h2" type="password" autocomplete="new-password" placeholder="Heslo znovu" required>`,
+      ucet(document.body.dataset.ucet, "", true);
+      formular(`<input name="h1" type="password" autocomplete="new-password" placeholder="Nové heslo (min. 8 znaků)" aria-label="Nové heslo" minlength="8" required>
+         <input name="h2" type="password" autocomplete="new-password" placeholder="Heslo znovu" aria-label="Heslo znovu" required>`,
         "Uložit heslo",
-        async (f, msg) => {
+        async (f) => {
           if (f.get("h1") !== f.get("h2")) throw new Error("Hesla se neshodují.");
           await A.noveHeslo(f.get("h1"));
           obnova = false;
           await vykresli("Heslo je změněné.");
         },
-        zpet ? `<button class="link" type="button" id="zpet">Zrušit</button>` : "");
-      if (zpet) box.querySelector("#zpet").onclick = () => vykresli();
+        zpet ? `<button class="odkaz" type="button" id="zpet">Zrušit</button>` : "");
+      naKlik("zpet", () => vykresli());
     }
 
     async function vykresli(zprava, bezSso) {
-      if (!A.nastaveno) {
-        box.innerHTML = `<h2>Přihlášení</h2><p class="msg">Zatím není nastavené (chybí připojení k Supabase v auth.js).</p>`;
+      if (DEMO) {
+        kruh.textContent = "A";
+        document.getElementById("demo").hidden = false;
+        ucet("uvnitr", `<p><strong>Alex Demo</strong></p><p class="msg">Ukázka se smyšlenými daty.</p><a class="radek" href="./">Ukončit ukázku</a>`);
+        window.Napady.start();
         return;
       }
+      if (!A.nastaveno) return ucet("chyba", `<p class="msg err">Přihlášení není nastavené (chybí připojení k Supabase v auth.js).</p>`, true);
       if (obnova) return noveHeslo(false);
       let s = await A.stav();
-      if (s.session && !(await A.platnaRelace())) s = await A.stav();   // relace zrušená jinde se smaže a ukáže se přihlášení
+      if (s.session && !s.nedostupne && !(await A.platnaRelace())) s = await A.stav();   // relace zrušená jinde se smaže a ukáže se přihlášení
+      if (s.nedostupne) {
+        ucet("chyba", `<p><strong>Databáze teď neodpovídá</strong></p><p class="msg">Přihlášení se nepodařilo ověřit. Zkontroluj internet a zkus to za chvíli.</p><button class="hlavni" id="znovu">Zkusit znovu</button>`, true);
+        naKlik("znovu", (e) => { e.target.disabled = true; vykresli(); });
+        return;
+      }
       if (!s.session) return prihlaseni();
       if (!s.clen) {
-        box.innerHTML = `<h2>Účet</h2><p class="msg err">Účet ${esc(s.email)} není mezi členy rodiny.</p>
-          <div class="row" style="margin-top:8px"><button class="primary" id="odhl">Odhlásit</button></div>`;
-        box.querySelector("#odhl").onclick = A.odhlasit;
+        ucet("chyba", `<p class="msg err">Účet ${esc(s.email)} není mezi členy rodiny.</p><button class="hlavni" id="odhl">Odhlásit</button>`, true);
+        naKlik("odhl", A.odhlasit);
         return;
       }
       if (next) { location.replace(next); return; }
@@ -657,137 +532,153 @@
         if (url) { location.replace(url); return; }
         return vykresli(zprava, true);                  // token se nepodařilo předat (např. relace byla neplatná): ukázat účet nebo přihlášení
       }
-      box.innerHTML = `<h2>Účet</h2>
-        <p style="margin:0 0 10px">Přihlášen: <span class="kdo">${esc(s.jmeno)}</span></p>
-        ${zprava ? `<p class="msg" style="margin-bottom:10px">${esc(zprava)}</p>` : ""}
-        <div class="row"><button class="link" id="zmena">Změnit heslo</button><button class="primary" id="odhl">Odhlásit</button></div>`;
-      box.querySelector("#odhl").onclick = A.odhlasit;
-      box.querySelector("#zmena").onclick = () => noveHeslo(true);
+      kruh.textContent = s.jmeno.trim()[0].toUpperCase();
+      ucet("uvnitr", `<p><strong>${esc(s.jmeno)}</strong></p>
+        ${zprava ? `<p class="msg">${esc(zprava)}</p>` : ""}
+        <button class="radek" id="zmena">Změnit heslo</button><button class="radek" id="odhl">Odhlásit</button>`);
+      naKlik("odhl", A.odhlasit);
+      naKlik("zmena", () => noveHeslo(true));
+      window.Napady.start(A.client);
       // Odkaz na přehled přístupů vidí jen správce (oprávnění se ověřuje v databázi).
-      try {
-        A.client.rpc("je_spravce").then(({ data }) => {
-          if (data !== true) return;
-          const odkaz = document.createElement("a");
-          odkaz.href = "admin/"; odkaz.textContent = "Přístupy rodiny →"; odkaz.className = "link";
-          odkaz.style.cssText = "display:inline-block;margin-top:10px;font-size:.9rem";
-          box.append(odkaz);
-        }).catch(() => {});
-      } catch (e) {}
+      A.client.rpc("je_spravce").then(({ data }) => {
+        const zmena = box.querySelector("#zmena");
+        if (data === true && zmena) zmena.insertAdjacentHTML("beforebegin", `<a class="radek" href="admin/">Přístupy rodiny</a>`);
+      }, () => {});
     }
 
+    // Panel účtu se zavře klepnutím mimo a klávesou Escape.
+    document.addEventListener("click", (e) => { if (menu.open && e.target.isConnected && !menu.contains(e.target)) menu.open = false; });
+    menu.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { menu.open = false; menu.querySelector("summary").focus(); } });
+
     if (A.client) {
-      // odkaz z e-mailu „obnova hesla" → nastavit nové heslo
+      // odkaz z e-mailu „obnova hesla“ → nastavit nové heslo
       A.client.auth.onAuthStateChange((ev) => {
         if (ev === "PASSWORD_RECOVERY") { obnova = true; vykresli(); }
       });
     }
-    vykresli();
 
-    // Dlaždice webů na jiné doméně: kliknutí předá přihlášení (token v #sso=…).
+    // ---------------------------------------------------------- otevření aplikace
+    // Weby na jiné doméně: kliknutí předá přihlášení (token v #sso=…).
     // Nepřihlášený prostě odejde na web, který si o přihlášení řekne sám.
-    document.querySelectorAll("a[data-sso]").forEach((a) => {
-      a.addEventListener("click", async (e) => {
-        if (e.button !== 0) return;
-        e.preventDefault();
-        const novyTab = e.ctrlKey || e.metaKey || e.shiftKey || a.target === "_blank";
-        const okno = novyTab ? window.open("", "_blank") : null;
-        let url = a.href;
-        try { url = (await A.odkazSPrihlasenim(a.dataset.sso)) || a.href; } catch (err) {}
-        if (okno) { okno.opener = null; okno.location.href = url; }
-        else location.href = url;
-      });
+    document.addEventListener("click", async (e) => {
+      const a = e.target.closest("a[data-sso]");
+      if (!a || e.button !== 0) return;
+      e.preventDefault();
+      const novyTab = e.ctrlKey || e.metaKey || e.shiftKey || a.target === "_blank";
+      const okno = novyTab ? window.open("", "_blank") : null;
+      let url = a.href;
+      try { url = (await A.odkazSPrihlasenim(a.dataset.sso)) || a.href; } catch (err) {}
+      if (okno) { okno.opener = null; okno.location.href = url; }
+      else location.href = url;
     });
+    // Záznam přístupů (i prostředním tlačítkem) běží na pozadí a nikdy nesmí zabránit otevření aplikace.
+    const zapis = (e) => {
+      const a = e.target.closest("a.tile, a.main-link, a.zkr");
+      try { if (a) A.zapisPristup(A.projektZUrl(a.href), "dlazdice"); } catch (err) {}
+    };
+    document.addEventListener("click", zapis);
+    document.addEventListener("auxclick", zapis);
 
-    // Záznam přístupů: kliknutí na dlaždici (i prostředním tlačítkem) se zapíše na pozadí.
-    // Chyba záznamu nikdy nesmí zabránit otevření aplikace.
-    document.querySelectorAll("a.tile, .tile a.main-link").forEach((a) => {
-      const zapis = () => { try { if (A.zapisPristup) A.zapisPristup(A.projektZUrl(a.href), "dlazdice"); } catch (e) {} };
-      a.addEventListener("click", zapis);
-      a.addEventListener("auxclick", zapis);
-    });
+    window.addEventListener("DOMContentLoaded", () => vykresli());
   })();
 </script>
 <script>
-  // Výchozí nápady. Nové trvale přidáš sem; ty z formuláře se ukládají do localStorage.
-  const SEED = [
-    { id: "s1", kind: "Pojištění", text: "Pojištění Chabry II a Brandýs" },
-    { id: "s2", kind: "Auto", text: "Nové povinné ručení KIA" },
-    { id: "s3", kind: "Prodej", text: "Prodej starého laptopu přes Marketplace" },
-    { id: "s6", kind: "Investice", text: "Podrobné sledování našich investic" },
-    { id: "s7", kind: "Cestování", text: "Přehled cestování po světě podle pasu" },
-    { id: "s8", kind: "Knihy", text: "Přehled přečtených knížek + summary data" },
-    { id: "s9", kind: "Byznys", text: "Web s nabídkou aplikací na zakázku – co nabízím + portfolio hotových projektů" },
-    { id: "s10", kind: "Zabezpečení", text: "Financování RD: zbavit se Google tabulky (je veřejná přes odkaz) – data do Supabase za přihlášení a upravovat je přímo na webu" },
-    { id: "s11", kind: "Dům", text: "Časosběrné video výstavby našeho RD" },
-    { id: "s12", kind: "Jídlo", text: "Jídelníček s recepty na týden (večeře ve všední dny, obědy o víkendu) + nákupní seznam vždy den předem" },
-    { id: "s13", kind: "Dům", text: "Půdorysy: přidat vrstvu tepelné čerpadlo (TČ) a zahradu" },
-  ];
-  const KEY = "rozcestnik-backlog";
+  // ---------------------------------------------------------- backlog nápadů
+  window.Napady = (function () {
+    const $ = (id) => document.getElementById(id);
+    const sekce = $("napady"), form = $("napad-novy"), vstup = $("napad-text"), chyba = $("napady-chyba"), hotove = $("napady-hotove");
+    const tlacitko = form.querySelector("button");
+    const STARY_KLIC = "rozcestnik-backlog";
+    let napady = [], db = null, bezi = false;
+    // Odkaz #napady otevře backlog i po přihlášení, proto se přání pamatuje v rámci panelu prohlížeče.
+    const chceOtevrit = (v) => { try { if (v === undefined) return sessionStorage.getItem("otevri-napady"); v ? sessionStorage.setItem("otevri-napady", "1") : sessionStorage.removeItem("otevri-napady"); } catch (e) {} };
+    if (location.hash === "#napady") chceOtevrit(true);
 
-  function load() {
-    try {
-      const st = JSON.parse(localStorage.getItem(KEY));
-      if (st && Array.isArray(st.added)) return { added: st.added, done: st.done || [], removed: st.removed || [] };
-    } catch (e) {}
-    return { added: [], done: [], removed: [] };
-  }
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-  }
+    const over = ({ data, error }) => { if (error) throw error; return data; };
+    const jedenRadek = (data) => { if (!data.length) throw new Error("nápad už v databázi není, načti stránku znovu"); };
+    const databaze = {
+      nacti: async () => over(await db.from("roz_napady").select("id,text,druh,hotovo").order("id")),
+      pridej: async (text) => over(await db.from("roz_napady").insert({ text }).select("id,text,druh,hotovo").single()),
+      hotovo: async (id, hotovo) => jedenRadek(over(await db.from("roz_napady").update({ hotovo }).eq("id", id).select("id"))),
+      smaz: async (id) => jedenRadek(over(await db.from("roz_napady").delete().eq("id", id).select("id"))),
+    };
+    const ukazka = {   // režim ?demo: jen v paměti
+      nacti: async () => [["Zahrada", "Kalendář zalévání a hnojení"], ["Dům", "Přehled záruk a návodů ke spotřebičům"], ["Hry", "Turnajová tabulka na deskovky"], ["Dům", "Fotky z rekonstrukce na časové ose", true]]
+        .map(([druh, text, h], i) => ({ id: i + 1, druh, text, hotovo: Boolean(h) })),
+      pridej: async (text) => ({ id: Date.now(), text, druh: null, hotovo: false }),
+      hotovo: async () => {}, smaz: async () => {},
+    };
+    const uloziste = DEMO ? ukazka : databaze;
 
-  const state = load();
-  const list = document.getElementById("backlog");
-  const form = document.getElementById("add-idea");
-  const input = document.getElementById("idea-text");
-  const submit = form.querySelector("button");
-
-  function render() {
-    list.querySelectorAll(".idea:not(.add-idea)").forEach(el => el.remove());
-    const items = [...SEED, ...state.added].filter(i => !state.removed.includes(i.id));
-    for (const item of items) {
-      const done = state.done.includes(item.id);
-      const el = document.createElement("article");
-      el.className = "idea" + (done ? " done" : "");
-      el.innerHTML = `
-        <span class="kind"></span>
-        <div class="text"></div>
-        <div class="actions">
-          <label><input type="checkbox"> hotovo</label>
-          <button class="del" type="button" aria-label="Smazat nápad" title="Smazat">×</button>
-        </div>`;
-      el.querySelector(".kind").textContent = item.kind || "Nápad";
-      el.querySelector(".text").textContent = item.text;
-      const cb = el.querySelector("input");
-      cb.checked = done;
-      cb.addEventListener("change", () => {
-        state.done = cb.checked ? [...state.done, item.id] : state.done.filter(id => id !== item.id);
-        save(); render();
-      });
-      el.querySelector(".del").addEventListener("click", () => {
-        if (!confirm("Smazat nápad „" + item.text + "“?")) return;
-        if (item.id.startsWith("s")) state.removed.push(item.id);
-        else state.added = state.added.filter(i => i.id !== item.id);
-        state.done = state.done.filter(id => id !== item.id);
-        save(); render();
-      });
-      list.insertBefore(el, form);
+    // Jednorázově: nápady přidané a odškrtnuté ve staré verzi žily jen v tomto prohlížeči.
+    async function prevedStare() {
+      let stare = null;
+      try { stare = JSON.parse(localStorage.getItem(STARY_KLIC)); } catch (e) {}
+      if (!stare) return;
+      const splnene = stare.done || [];
+      const pridane = (stare.added || []).filter((n) => n && String(n.text || "").trim())
+        .map((n) => ({ text: String(n.text).trim().slice(0, 500), hotovo: splnene.includes(n.id), puvodni_id: String(n.id).slice(0, 40) }));
+      if (pridane.length) over(await db.from("roz_napady").upsert(pridane, { onConflict: "puvodni_id", ignoreDuplicates: true }));
+      const puvodni = splnene.filter((id) => /^s\d+$/.test(id));
+      if (puvodni.length) over(await db.from("roz_napady").update({ hotovo: true }).in("puvodni_id", puvodni));
+      localStorage.setItem(STARY_KLIC + "-zaloha", localStorage.getItem(STARY_KLIC));
+      localStorage.removeItem(STARY_KLIC);
     }
-  }
 
-  input.addEventListener("input", () => { submit.disabled = !input.value.trim(); });
-  input.addEventListener("keydown", e => {
-    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
-  });
-  form.addEventListener("submit", e => {
-    e.preventDefault();
-    const text = input.value.trim();
-    if (!text) return;
-    state.added.push({ id: "u" + Date.now(), text });
-    save(); render();
-    input.value = ""; submit.disabled = true; input.focus();
-  });
+    function hlas(co, e) {
+      console.error("Backlog nápadů:", co, e);
+      chyba.textContent = `${co} (${(e && e.message) || e}).`;
+      chyba.hidden = false;
+    }
+    async function proved(co, akce) {
+      chyba.hidden = true;
+      try { await akce(); } catch (e) { hlas(co, e); }
+      vykresli();
+    }
 
-  render();
+    function radek(n) {
+      const li = document.createElement("li");
+      li.innerHTML = `<label><input type="checkbox"><span></span></label><button type="button" title="Smazat">×</button>`;
+      const cb = li.querySelector("input"), text = li.querySelector("span"), smaz = li.querySelector("button");
+      text.textContent = n.text;
+      if (n.druh) { const d = document.createElement("small"); d.textContent = n.druh; text.append(d); }
+      cb.checked = n.hotovo;
+      smaz.setAttribute("aria-label", "Smazat nápad: " + n.text);
+      cb.addEventListener("change", () => proved("Změnu se nepodařilo uložit", async () => { await uloziste.hotovo(n.id, cb.checked); n.hotovo = !n.hotovo; }));
+      smaz.addEventListener("click", () => {
+        if (confirm("Smazat nápad „" + n.text + "“?")) proved("Nápad se nepodařilo smazat", async () => { await uloziste.smaz(n.id); napady = napady.filter((x) => x !== n); });
+      });
+      return li;
+    }
+    function vykresli() {
+      const splnene = napady.filter((n) => n.hotovo), zbyva = napady.filter((n) => !n.hotovo);
+      $("napady-pocet").textContent = zbyva.length;
+      $("napady-seznam").replaceChildren(...zbyva.map(radek));
+      hotove.hidden = !splnene.length;
+      hotove.querySelector("b").textContent = splnene.length;
+      hotove.querySelector("ul").replaceChildren(...splnene.map(radek));
+    }
+
+    vstup.addEventListener("input", () => { tlacitko.disabled = !vstup.value.trim(); });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = vstup.value.trim();
+      if (!text || tlacitko.disabled) return;
+      tlacitko.disabled = true;
+      proved("Nápad se nepodařilo uložit", async () => { napady.push(await uloziste.pridej(text)); vstup.value = ""; }).then(() => { tlacitko.disabled = !vstup.value.trim(); vstup.focus(); });
+    });
+
+    async function start(klient) {
+      if (bezi) return;
+      bezi = true; db = klient;
+      if (!DEMO) try { await prevedStare(); } catch (e) { hlas("Starší nápady z tohoto prohlížeče se nepodařilo převést, zkusí se to příště", e); }
+      try { napady = await uloziste.nacti(); vykresli(); }
+      catch (e) { bezi = false; hotove.hidden = true; $("napady-pocet").textContent = "– nepodařilo se načíst"; hlas("Nápady se nepodařilo načíst", e); }
+      sekce.hidden = false;
+      if (chceOtevrit()) { chceOtevrit(false); sekce.open = true; sekce.scrollIntoView(); }
+    }
+    return { start };
+  })();
 </script>
 </body>
 </html>
